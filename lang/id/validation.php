@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'accepted' => ':attribute harus diterima.',
+    'after' => ':attribute harus berisi tanggal setelah :date.',
+    'after_or_equal' => ':attribute harus berisi tanggal setelah atau sama dengan :date.',
+    'before' => ':attribute harus berisi tanggal sebelum :date.',
+    'boolean' => ':attribute harus bernilai benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date' => ':attribute bukan tanggal yang valid.',
+    'date_format' => ':attribute tidak sesuai dengan format :format.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'exists' => ':attribute yang dipilih tidak ditemukan.',
+    'file' => ':attribute harus berupa berkas.',
+    'image' => ':attribute harus berupa gambar.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'max' => [
+        'numeric' => ':attribute maksimal bernilai :max.',
+        'file' => 'Ukuran :attribute maksimal :max KB.',
+        'string' => ':attribute maksimal :max karakter.',
+    ],
+    'mimes' => ':attribute harus berupa berkas bertipe: :values.',
+    'min' => [
+        'numeric' => ':attribute minimal bernilai :min.',
+        'string' => ':attribute minimal :min karakter.',
+    ],
+    'numeric' => ':attribute harus berupa angka.',
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah terdaftar.',
+
+    'attributes' => [
+        'nama' => 'Nama lengkap',
+        'email' => 'Alamat email',
+        'kata_sandi' => 'Kata sandi',
+        'nomor_telepon' => 'Nomor telepon',
+        'nama_lapangan' => 'Nama lapangan',
+        'tanggal_main' => 'Tanggal main',
+        'tanggal' => 'Tanggal',
+        'jam_mulai' => 'Jam mulai',
+        'jam_selesai' => 'Jam selesai',
+        'lama_sewa' => 'Lama sewa',
+        'alasan' => 'Alasan',
+        'foto' => 'Foto lapangan',
+    ],
+];

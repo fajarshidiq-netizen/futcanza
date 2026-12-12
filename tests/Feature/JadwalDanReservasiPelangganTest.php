@@ -1,0 +1,150 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Lapangan;
+use App\Models\Pengguna;
+use App\Models\Reservasi;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class JadwalDanReservasiPelangganTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
+
+    public function test_halaman_publik_dapat_diakses_tanpa_login_dan_filter_bekerja(): void
+    {
+        $lapangan = Lapangan::firstOrFail();
+        $besok = now()->addDay()->toDateString();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Telaga Futsal');
+
+        $this->get("/lapangan?tanggal={$besok}&nama=Sintetis&kategori_jam=sibuk")
+            ->assertOk()
+            ->assertSee('Lapangan A - Sintetis');
+
+        $this->get("/lapangan/{$lapangan->id_lapangan}/jadwal?tanggal={$besok}")
+            ->assertOk()
+            ->assertSee($lapangan->nama_lapangan)
+            ->assertSee('08:00');
+    }
+
+    public function test_tamu_memilih_slot_diarahkan_ke_masuk_lalu_kembali_ke_ringkasan_setelah_login(): void
+    {
+        $lapangan = Lapangan::firstOrFail();
+        $pelanggan = Pengguna::where('email', 'budi@futcanza.test')->firstOrFail();
+        $besok = now()->addDay()->toDateString();
+
+        $response = $this->post('/lapangan/siapkan-pemesanan', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $besok,
+            'jam_mulai' => '10:00',
+            'lama_sewa' => 2,
+        ]);
+
+        $response->assertRedirect(route('masuk'));
+
+        $loginResponse = $this->post('/masuk', [
+            'email' => $pelanggan->email,
+            'kata_sandi' => 'password',
+        ]);
+
+        $loginResponse->assertRedirect(route('pelanggan.reservasi.ringkasan'));
+
+        $this->get(route('pelanggan.reservasi.ringkasan'))
+            ->assertOk()
+            ->assertSee($lapangan->nama_lapangan)
+            ->assertSee('10:00');
+    }
+
+    public function test_reservasi_melintasi_batas_jam_biasa_ke_jam_sibuk_dihitung_per_jam(): void
+    {
+        $lapangan = Lapangan::where('nama_lapangan', 'Lapangan A - Sintetis')->firstOrFail();
+        $budi = Pengguna::where('email', 'budi@futcanza.test')->firstOrFail();
+        $besok = now()->addDay()->toDateString();
+
+        // 16:00-17:00 (biasa = 100.000) + 17:00-18:00 (sibuk = 150.000) => total 250.000, DP 30% = 75.000
+        $response = $this->actingAs($budi)->post('/pelanggan/reservasi', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $besok,
+            'jam_mulai' => '16:00',
+            'lama_sewa' => 2,
+        ]);
+
+        $reservasi = Reservasi::with('rincian', 'riwayatTransaksi')->first();
+        $this->assertNotNull($reservasi);
+        $response->assertRedirect(route('pelanggan.reservasi.show', $reservasi));
+
+        $this->assertSame('menunggu_pembayaran', $reservasi->status_reservasi);
+        $this->assertEquals(250000.00, (float) $reservasi->total_biaya);
+        $this->assertEquals(75000.00, (float) $reservasi->nominal_dp);
+        $this->assertCount(2, $reservasi->rincian);
+        $this->assertSame('biasa', $reservasi->rincian[0]->kategori_jam);
+        $this->assertSame('sibuk', $reservasi->rincian[1]->kategori_jam);
+        $this->assertCount(1, $reservasi->riwayatTransaksi);
+        $this->assertNull($reservasi->riwayatTransaksi[0]->status_sebelum);
+        $this->assertSame('menunggu_pembayaran', $reservasi->riwayatTransaksi[0]->status_sesudah);
+
+        // Detail reservasi tampilkan nominal DP & nomor rekening
+        $this->actingAs($budi)->get(route('pelanggan.reservasi.show', $reservasi))
+            ->assertOk()
+            ->assertSee($reservasi->kode_reservasi)
+            ->assertSee('Rp 75.000')
+            ->assertSee('1234567890');
+    }
+
+    public function test_dua_permintaan_pada_slot_sama_hanya_satu_yang_berhasil(): void
+    {
+        $lapangan = Lapangan::firstOrFail();
+        $budi = Pengguna::where('email', 'budi@futcanza.test')->firstOrFail();
+        $siti = Pengguna::where('email', 'siti@futcanza.test')->firstOrFail();
+        $besok = now()->addDay()->toDateString();
+
+        $this->actingAs($budi)->post('/pelanggan/reservasi', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $besok,
+            'jam_mulai' => '18:00',
+            'lama_sewa' => 2,
+        ])->assertRedirect();
+
+        // Siti mencoba memesan jam yang beririsan (19:00-20:00)
+        $responseKedua = $this->actingAs($siti)->post('/pelanggan/reservasi', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $besok,
+            'jam_mulai' => '19:00',
+            'lama_sewa' => 1,
+        ]);
+
+        $responseKedua->assertSessionHas('galat');
+        $this->assertSame(1, Reservasi::count());
+    }
+
+    public function test_pelanggan_a_tidak_bisa_membuka_reservasi_pelanggan_b(): void
+    {
+        $lapangan = Lapangan::firstOrFail();
+        $budi = Pengguna::where('email', 'budi@futcanza.test')->firstOrFail();
+        $siti = Pengguna::where('email', 'siti@futcanza.test')->firstOrFail();
+        $besok = now()->addDay()->toDateString();
+
+        $this->actingAs($budi)->post('/pelanggan/reservasi', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $besok,
+            'jam_mulai' => '10:00',
+            'lama_sewa' => 1,
+        ]);
+
+        $reservasiBudi = Reservasi::firstOrFail();
+
+        $this->actingAs($siti)
+            ->get(route('pelanggan.reservasi.show', $reservasiBudi))
+            ->assertForbidden();
+    }
+}

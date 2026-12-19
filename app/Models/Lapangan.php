@@ -33,11 +33,6 @@ class Lapangan extends Model
         return $this->hasMany(Tarif::class, 'id_lapangan', 'id_lapangan');
     }
 
-    public function slotTerblokir(): HasMany
-    {
-        return $this->hasMany(SlotTerblokir::class, 'id_lapangan', 'id_lapangan');
-    }
-
     public function reservasi(): HasMany
     {
         return $this->hasMany(Reservasi::class, 'id_lapangan', 'id_lapangan');

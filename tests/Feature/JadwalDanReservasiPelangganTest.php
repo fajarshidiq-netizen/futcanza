@@ -81,9 +81,12 @@ class JadwalDanReservasiPelangganTest extends TestCase
 
         $reservasi = Reservasi::with('rincian', 'riwayatTransaksi')->first();
         $this->assertNotNull($reservasi);
-        $response->assertRedirect(route('pelanggan.reservasi.show', $reservasi));
+        $pembayaran = \App\Models\Pembayaran::firstOrFail();
+        $response->assertRedirect(route('pelanggan.pembayaran.qris', $pembayaran));
 
         $this->assertSame('menunggu_pembayaran', $reservasi->status_reservasi);
+        $this->assertSame('dp', $reservasi->opsi_pembayaran);
+        $this->assertNull($reservasi->batas_waktu_bayar);
         $this->assertEquals(250000.00, (float) $reservasi->total_biaya);
         $this->assertEquals(75000.00, (float) $reservasi->nominal_dp);
         $this->assertCount(2, $reservasi->rincian);
@@ -93,12 +96,17 @@ class JadwalDanReservasiPelangganTest extends TestCase
         $this->assertNull($reservasi->riwayatTransaksi[0]->status_sebelum);
         $this->assertSame('menunggu_pembayaran', $reservasi->riwayatTransaksi[0]->status_sesudah);
 
-        // Detail reservasi tampilkan nominal DP & nomor rekening
+        $this->assertSame('qris', $pembayaran->metode);
+        $this->assertSame('menunggu', $pembayaran->status_verifikasi);
+        $this->assertEquals(75000.00, (float) $pembayaran->jumlah);
+
+        // Detail reservasi tampilkan nominal DP dan tombol lanjut pembayaran QRIS
         $this->actingAs($budi)->get(route('pelanggan.reservasi.show', $reservasi))
             ->assertOk()
             ->assertSee($reservasi->kode_reservasi)
             ->assertSee('Rp 75.000')
-            ->assertSee('1234567890');
+            ->assertSee('Lanjutkan Pembayaran QRIS')
+            ->assertDontSee('1234567890');
     }
 
     public function test_dua_permintaan_pada_slot_sama_hanya_satu_yang_berhasil(): void

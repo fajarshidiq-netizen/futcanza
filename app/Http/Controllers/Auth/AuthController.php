@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -63,9 +64,21 @@ class AuthController extends Controller
     public function masuk(MasukRequest $request): RedirectResponse
     {
         $email = strtolower($request->string('email')->trim()->toString());
+        $kunciThrottle = 'masuk:' . $email . '|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($kunciThrottle, 5)) {
+            $detik = RateLimiter::availableIn($kunciThrottle);
+
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors(['email' => __('auth.throttle', ['seconds' => $detik])]);
+        }
+
         $pengguna = Pengguna::where('email', $email)->first();
 
         if (! $pengguna || ! Hash::check($request->input('kata_sandi'), $pengguna->kata_sandi_hash)) {
+            RateLimiter::hit($kunciThrottle, 60);
+
             return back()
                 ->withInput($request->only('email'))
                 ->withErrors(['email' => 'Email atau kata sandi tidak sesuai.']);
@@ -77,6 +90,7 @@ class AuthController extends Controller
                 ->withErrors(['email' => 'Akun Anda sedang dinonaktifkan. Hubungi pengelola.']);
         }
 
+        RateLimiter::clear($kunciThrottle);
         Auth::login($pengguna, $request->boolean('ingat_saya'));
         $request->session()->regenerate();
 

@@ -24,6 +24,7 @@ class BuatReservasiAdminRequest extends FormRequest
             'jam_mulai' => ['required', 'date_format:H:i'],
             'lama_sewa' => ['required', 'integer', 'min:1', 'max:15'],
             'status_awal' => ['nullable', Rule::in(['menunggu_pembayaran', 'dikonfirmasi'])],
+            'opsi_pembayaran' => ['nullable', Rule::in(['dp', 'lunas'])],
         ];
     }
 
@@ -38,6 +39,7 @@ class BuatReservasiAdminRequest extends FormRequest
             'tanggal_main.after_or_equal' => 'Tanggal main tidak boleh di masa lalu.',
             'jam_mulai.required' => 'Jam mulai wajib diisi.',
             'lama_sewa.required' => 'Lama sewa wajib diisi.',
+            'opsi_pembayaran.in' => 'Opsi pembayaran harus DP atau Lunas.',
         ];
     }
 }

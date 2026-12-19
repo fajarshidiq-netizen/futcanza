@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ilustrasi pemain futsal di lapangan Telaga Futsal">
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B241E"/>
+      <stop offset="1" stop-color="#123A30"/>
+    </linearGradient>
+    <linearGradient id="lantai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F6350"/>
+      <stop offset="1" stop-color="#123F33"/>
+    </linearGradient>
+    <radialGradient id="sorot" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#34D399" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.55" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#langit)"/>
+  <rect width="800" height="450" fill="url(#sorot)"/>
+
+  <!-- Dinding belakang -->
+  <rect x="0" y="120" width="800" height="76" fill="#08201A" opacity="0.55"/>
+  <line x1="0" y1="196" x2="800" y2="196" stroke="#E7F5EE" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- Lantai lapangan -->
+  <polygon points="20,450 780,450 560,196 240,196" fill="url(#lantai)"/>
+
+  <!-- Garis lapangan -->
+  <g fill="none" stroke="#E7F5EE" stroke-opacity="0.3" stroke-width="2.5">
+    <polygon points="95,450 705,450 545,210 255,210"/>
+    <line x1="174" y1="330" x2="626" y2="330"/>
+    <ellipse cx="400" cy="330" rx="100" ry="27"/>
+    <path d="M300,450 A100,28 0 0 1 500,450"/>
+    <polygon points="332,210 468,210 452,244 348,244"/>
+  </g>
+
+  <!-- Gawang -->
+  <g transform="translate(400 196)">
+    <rect x="-62" y="-52" width="124" height="52" fill="#04120E" opacity="0.6"/>
+    <g stroke="#E7F5EE" stroke-opacity="0.45" stroke-width="1">
+      <line x1="-62" y1="-52" x2="-62" y2="0"/>
+      <line x1="62" y1="-52" x2="62" y2="0"/>
+      <line x1="-62" y1="-52" x2="62" y2="-52"/>
+      <line x1="-46" y1="-52" x2="-46" y2="0"/><line x1="-30" y1="-52" x2="-30" y2="0"/>
+      <line x1="-14" y1="-52" x2="-14" y2="0"/><line x1="2" y1="-52" x2="2" y2="0"/>
+      <line x1="18" y1="-52" x2="18" y2="0"/><line x1="34" y1="-52" x2="34" y2="0"/>
+      <line x1="50" y1="-52" x2="50" y2="0"/>
+      <line x1="-62" y1="-38" x2="62" y2="-38"/><line x1="-62" y1="-24" x2="62" y2="-24"/>
+      <line x1="-62" y1="-10" x2="62" y2="-10"/>
+    </g>
+  </g>
+
+  <!-- Penjaga gawang -->
+  <g transform="translate(400 218) scale(0.55)" stroke="#062018" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="-64" r="10" fill="#062018" stroke="none"/>
+    <line x1="0" y1="-52" x2="0" y2="-18" stroke-width="18"/>
+    <line x1="0" y1="-48" x2="-30" y2="-58" stroke-width="7"/>
+    <line x1="-30" y1="-58" x2="-44" y2="-44" stroke-width="7"/>
+    <line x1="0" y1="-48" x2="30" y2="-58" stroke-width="7"/>
+    <line x1="30" y1="-58" x2="44" y2="-44" stroke-width="7"/>
+    <line x1="-4" y1="-18" x2="-14" y2="10" stroke-width="9"/>
+    <line x1="4" y1="-18" x2="14" y2="10" stroke-width="9"/>
+    <line x1="0" y1="-42" x2="0" y2="-30" stroke="#34D399" stroke-width="5"/>
+  </g>
+
+  <!-- Pemain bertahan -->
+  <g transform="translate(285 336)" stroke="#062018" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="-84" r="9" fill="#062018" stroke="none"/>
+    <line x1="0" y1="-74" x2="2" y2="-40" stroke-width="15"/>
+    <line x1="0" y1="-70" x2="-20" y2="-56" stroke-width="6"/>
+    <line x1="-20" y1="-56" x2="-28" y2="-42" stroke-width="6"/>
+    <line x1="2" y1="-70" x2="22" y2="-58" stroke-width="6"/>
+    <line x1="22" y1="-58" x2="30" y2="-46" stroke-width="6"/>
+    <line x1="-2" y1="-40" x2="-14" y2="-16" stroke-width="8"/>
+    <line x1="-14" y1="-16" x2="-10" y2="4" stroke-width="8"/>
+    <line x1="6" y1="-40" x2="18" y2="-18" stroke-width="8"/>
+    <line x1="18" y1="-18" x2="16" y2="2" stroke-width="8"/>
+    <ellipse cx="-11" cy="6" rx="8" ry="4" fill="#062018" stroke="none"/>
+    <ellipse cx="15" cy="4" rx="8" ry="4" fill="#062018" stroke="none"/>
+    <line x1="-4" y1="-62" x2="7" y2="-52" stroke="#34D399" stroke-width="5"/>
+  </g>
+
+  <!-- Pemain menendang -->
+  <g transform="translate(395 350)" stroke="#062018" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="-86" r="9" fill="#062018" stroke="none"/>
+    <line x1="0" y1="-76" x2="-2" y2="-40" stroke-width="15"/>
+    <line x1="0" y1="-72" x2="-22" y2="-62" stroke-width="6"/>
+    <line x1="-22" y1="-62" x2="-30" y2="-48" stroke-width="6"/>
+    <line x1="-2" y1="-72" x2="18" y2="-62" stroke-width="6"/>
+    <line x1="18" y1="-62" x2="28" y2="-52" stroke-width="6"/>
+    <line x1="-4" y1="-40" x2="-16" y2="-18" stroke-width="8"/>
+    <line x1="-16" y1="-18" x2="-12" y2="2" stroke-width="8"/>
+    <line x1="4" y1="-40" x2="24" y2="-20" stroke-width="8"/>
+    <line x1="24" y1="-20" x2="36" y2="-6" stroke-width="8"/>
+    <ellipse cx="-13" cy="4" rx="8" ry="4" fill="#062018" stroke="none"/>
+    <ellipse cx="39" cy="-4" rx="9" ry="4" fill="#062018" stroke="none" transform="rotate(-18 39 -4)"/>
+    <line x1="-4" y1="-64" x2="7" y2="-54" stroke="#34D399" stroke-width="5"/>
+  </g>
+
+  <!-- Bola dan garis gerak -->
+  <g transform="translate(452 392)">
+    <circle r="11" fill="#F7FAF8"/>
+    <path d="M-4,-6 L4,-6 L7,1 L0,7 L-7,1 Z" fill="#0B241E"/>
+    <circle cx="-8" cy="4" r="2.2" fill="#0B241E"/>
+    <circle cx="8" cy="4" r="2.2" fill="#0B241E"/>
+    <circle cx="0" cy="-9" r="2.2" fill="#0B241E"/>
+  </g>
+  <g stroke="#E7F5EE" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M418,404 q14,-4 26,0"/>
+    <path d="M412,414 q18,-5 34,0"/>
+  </g>
+
+  <!-- Bayangan pemain -->
+  <ellipse cx="393" cy="357" rx="46" ry="8" fill="#04120E" opacity="0.35"/>
+  <ellipse cx="284" cy="343" rx="38" ry="7" fill="#04120E" opacity="0.3"/>
+
+  <rect width="800" height="450" fill="url(#vignette)"/>
+</svg>

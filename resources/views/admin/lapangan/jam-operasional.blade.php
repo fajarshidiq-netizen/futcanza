@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', "Jam Operasional {$lapangan->nama_lapangan} — Futcanza")
+@section('title', "Jam Operasional {$lapangan->nama_lapangan} | Futcanza")
 @section('header', "Jam Operasional: {$lapangan->nama_lapangan}")
 
 @section('content')
@@ -9,16 +9,16 @@
         <a href="{{ route('admin.lapangan.index') }}" class="text-sm font-medium text-emerald-700 hover:underline">&larr; Kembali ke Daftar Lapangan</a>
     </div>
 
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="rounded-2xl border border-[#DCE7E1] bg-white p-6">
         <p class="mb-5 text-sm text-slate-600">Centang hari saat lapangan beroperasi dan tentukan jam buka serta jam tutup.</p>
 
         <form method="POST" action="{{ route('admin.jam-operasional.update', $lapangan) }}" class="space-y-4">
             @csrf
             @method('PUT')
 
-            <div class="overflow-hidden rounded-xl border border-slate-200">
+            <div class="overflow-hidden rounded-xl border border-[#DCE7E1]">
                 <table class="w-full text-sm">
-                    <thead class="bg-slate-50 text-left text-xs uppercase text-slate-500">
+                    <thead class="bg-[#F7FAF8] text-left text-xs uppercase text-slate-500">
                         <tr>
                             <th class="px-4 py-3">Hari</th>
                             <th class="px-4 py-3">Buka?</th>
@@ -26,7 +26,7 @@
                             <th class="px-4 py-3">Jam Tutup</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200">
+                    <tbody class="divide-y divide-[#E9F0EC]">
                         @foreach ($daftarHari as $kodeHari => $labelHari)
                             @php
                                 $dataHari = $jamPerHari->get($kodeHari);
@@ -43,7 +43,7 @@
                                         name="jadwal[{{ $kodeHari }}][buka]"
                                         value="1"
                                         @checked($buka == '1')
-                                        class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                                        class="h-4 w-4 rounded border-[#C9D8D1] text-emerald-600 focus:ring-emerald-500"
                                     >
                                 </td>
                                 <td class="px-4 py-3">
@@ -51,7 +51,7 @@
                                         type="time"
                                         name="jadwal[{{ $kodeHari }}][jam_buka]"
                                         value="{{ $jamBuka }}"
-                                        class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                                        class="rounded-lg border border-[#C9D8D1] px-3 py-1.5 text-sm"
                                     >
                                 </td>
                                 <td class="px-4 py-3">
@@ -59,7 +59,7 @@
                                         type="time"
                                         name="jadwal[{{ $kodeHari }}][jam_tutup]"
                                         value="{{ $jamTutup }}"
-                                        class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                                        class="rounded-lg border border-[#C9D8D1] px-3 py-1.5 text-sm"
                                     >
                                 </td>
                             </tr>

@@ -18,6 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('masuk'));
+
+        // Callback pembayaran dikirim server Midtrans tanpa token CSRF.
+        $middleware->validateCsrfTokens(except: [
+            'webhook/midtrans',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

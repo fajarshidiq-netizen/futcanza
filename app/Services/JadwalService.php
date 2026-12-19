@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\JamOperasional;
 use App\Models\Lapangan;
 use App\Models\Reservasi;
-use App\Models\SlotTerblokir;
 use App\Models\Tarif;
 use App\Support\Format;
 use DomainException;
@@ -52,10 +51,6 @@ class JadwalService
             ->statusAktif()
             ->get(['jam_mulai', 'jam_selesai', 'status_reservasi']);
 
-        $blokirList = SlotTerblokir::where('id_lapangan', $lapangan->id_lapangan)
-            ->whereDate('tanggal', $tanggalCarbon->toDateString())
-            ->get(['jam_mulai', 'jam_selesai', 'alasan']);
-
         $tarifList = Tarif::where('id_lapangan', $lapangan->id_lapangan)
             ->orderBy('jam_mulai')
             ->get();
@@ -79,21 +74,13 @@ class JadwalService
                 fn (Tarif $t) => $t->jam_mulai <= $awalStr && $t->jam_selesai >= $akhirStr
             );
 
-            $blokirCocok = $blokirList->first(
-                fn (SlotTerblokir $b) => $b->jam_mulai < $akhirStr && $b->jam_selesai > $awalStr
-            );
-
             $reservasiCocok = $reservasiAktif->first(
                 fn (Reservasi $r) => $r->jam_mulai < $akhirStr && $r->jam_selesai > $awalStr
             );
 
             $sudahLewat = $masaLalu || ($hariIni && $slotAwal->format('H:i:s') <= $sekarang->format('H:i:s'));
 
-            if ($blokirCocok) {
-                $status = 'diblokir';
-                $bisaDipilih = false;
-                $keterangan = 'Diblokir: ' . $blokirCocok->alasan;
-            } elseif ($reservasiCocok) {
+            if ($reservasiCocok) {
                 $status = 'terisi';
                 $bisaDipilih = false;
                 $keterangan = 'Sudah dipesan';
@@ -201,18 +188,6 @@ class JadwalService
             );
         }
 
-        // Cek bentrok dengan slot terblokir
-        $blokir = SlotTerblokir::where('id_lapangan', $lapangan->id_lapangan)
-            ->whereDate('tanggal', $tanggalStr)
-            ->where('jam_mulai', '<', $jamSelesaiStr)
-            ->where('jam_selesai', '>', $jamMulaiStr)
-            ->lockForUpdate()
-            ->first();
-
-        if ($blokir) {
-            throw new DomainException('Slot waktu tersebut sedang ditutup/diblokir: ' . $blokir->alasan);
-        }
-
         // Cek bentrok dengan reservasi berstatus aktif
         $bentrokReservasi = Reservasi::where('id_lapangan', $lapangan->id_lapangan)
             ->whereDate('tanggal_main', $tanggalStr)
@@ -232,19 +207,5 @@ class JadwalService
             'jam_mulai' => $jamMulaiStr,
             'jam_selesai' => $jamSelesaiStr,
         ];
-    }
-
-    /**
-     * Periksa apakah rentang waktu yang akan diblokir bentrok dengan reservasi aktif.
-     */
-    public function cekBentrokUntukBlokir(int $idLapangan, string $tanggal, string $jamMulai, string $jamSelesai): ?Reservasi
-    {
-        return Reservasi::with('pelanggan')
-            ->where('id_lapangan', $idLapangan)
-            ->whereDate('tanggal_main', $tanggal)
-            ->statusAktif()
-            ->where('jam_mulai', '<', $jamSelesai)
-            ->where('jam_selesai', '>', $jamMulai)
-            ->first();
     }
 }

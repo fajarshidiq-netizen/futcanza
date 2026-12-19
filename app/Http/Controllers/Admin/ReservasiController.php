@@ -9,16 +9,19 @@ use App\Models\Lapangan;
 use App\Models\Pelanggan;
 use App\Models\Reservasi;
 use App\Services\ReservasiService;
+use App\Services\PembayaranService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ReservasiController extends Controller
 {
     public function __construct(
-        private readonly ReservasiService $reservasiService
+        private readonly ReservasiService $reservasiService,
+        private readonly PembayaranService $pembayaranService
     ) {}
 
     public function index(Request $request): View
@@ -87,36 +90,73 @@ class ReservasiController extends Controller
         }
 
         $statusAwal = $request->input('status_awal', 'menunggu_pembayaran');
-        $keterangan = $statusAwal === 'dikonfirmasi'
-            ? 'Reservasi manual dibuat oleh admin (langsung dikonfirmasi)'
-            : 'Reservasi manual dibuat oleh admin';
+        $opsiPembayaran = $request->input('opsi_pembayaran', 'dp');
 
         try {
-            $reservasi = $this->reservasiService->buatReservasi(
-                $lapangan,
-                $pelanggan,
-                $request->user(),
-                $request->input('tanggal_main'),
-                $request->input('jam_mulai'),
-                $request->integer('lama_sewa'),
-                $statusAwal,
-                $keterangan,
-                false
-            );
+            $reservasi = DB::transaction(function () use ($lapangan, $pelanggan, $request, $statusAwal, $opsiPembayaran) {
+                $reservasi = $this->reservasiService->buatReservasi(
+                    $lapangan,
+                    $pelanggan,
+                    $request->user(),
+                    $request->input('tanggal_main'),
+                    $request->input('jam_mulai'),
+                    $request->integer('lama_sewa'),
+                    'menunggu_pembayaran',
+                    'Reservasi manual dibuat oleh admin',
+                    false,
+                    $opsiPembayaran
+                );
+
+                // Reservasi manual yang langsung dikonfirmasi selalu disertai
+                // pembayaran tunai yang dicatat admin.
+                if ($statusAwal === 'dikonfirmasi') {
+                    $jumlah = $opsiPembayaran === 'lunas'
+                        ? (float) $reservasi->total_biaya
+                        : (float) $reservasi->nominal_dp;
+
+                    $this->pembayaranService->catatManual(
+                        $reservasi,
+                        $request->user(),
+                        $opsiPembayaran,
+                        'tunai',
+                        $jumlah,
+                        'Pembayaran tunai saat reservasi manual dibuat'
+                    );
+                }
+
+                return $reservasi;
+            });
         } catch (DomainException $e) {
             return back()->withInput()->with('galat', $e->getMessage());
         }
 
+        $pesan = $statusAwal === 'dikonfirmasi'
+            ? "Reservasi manual {$reservasi->kode_reservasi} dibuat dan pembayaran tunai dicatat."
+            : "Reservasi manual {$reservasi->kode_reservasi} berhasil dibuat.";
+
         return redirect()->route('admin.reservasi.show', $reservasi)
-            ->with('sukses', "Reservasi manual {$reservasi->kode_reservasi} berhasil dibuat.");
+            ->with('sukses', $pesan);
     }
 
     public function show(Reservasi $reservasi): View
     {
-        $reservasi->load(['lapangan', 'pelanggan', 'pembuat', 'rincian', 'riwayatTransaksi.pengguna']);
+        $reservasi->load([
+            'lapangan',
+            'pelanggan',
+            'pembuat',
+            'rincian',
+            'pembayaran.pemverifikasi',
+            'pengajuanPerubahan.pemroses',
+            'riwayatTransaksi.pengguna',
+        ]);
         $daftarLapangan = Lapangan::aktif()->orderBy('nama_lapangan')->get();
 
-        return view('admin.reservasi.show', compact('reservasi', 'daftarLapangan'));
+        return view('admin.reservasi.show', [
+            'reservasi' => $reservasi,
+            'daftarLapangan' => $daftarLapangan,
+            'totalDibayar' => $reservasi->totalPembayaranDisetujui(),
+            'sisaTagihan' => $reservasi->sisaTagihan(),
+        ]);
     }
 
     public function tandai(Request $request, Reservasi $reservasi): RedirectResponse

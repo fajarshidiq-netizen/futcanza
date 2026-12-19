@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Format;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -44,6 +45,7 @@ class Reservasi extends Model
         'lama_sewa',
         'total_biaya',
         'nominal_dp',
+        'opsi_pembayaran',
         'batas_waktu_bayar',
         'status_reservasi',
         'id_pembuat',
@@ -114,5 +116,27 @@ class Reservasi extends Model
     public function sisaPembayaran(): float
     {
         return max(0, (float) $this->total_biaya - (float) $this->nominal_dp);
+    }
+
+    public function totalPembayaranDisetujui(): float
+    {
+        return (float) $this->pembayaran()
+            ->where('status_verifikasi', 'disetujui')
+            ->sum('jumlah');
+    }
+
+    public function sisaTagihan(): float
+    {
+        return max(0, (float) $this->total_biaya - $this->totalPembayaranDisetujui());
+    }
+
+    public function statusPembayaranLabel(): string
+    {
+        return match (true) {
+            $this->status_reservasi === 'dibatalkan' => 'Dibatalkan',
+            $this->totalPembayaranDisetujui() <= 0 => 'Belum ada pembayaran',
+            $this->sisaTagihan() <= 0 => 'Lunas',
+            default => 'DP dibayar, sisa pelunasan ' . Format::rupiah($this->sisaTagihan()),
+        };
     }
 }

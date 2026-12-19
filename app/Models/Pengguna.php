@@ -67,11 +67,6 @@ class Pengguna extends Authenticatable
         return $this->hasMany(Reservasi::class, 'id_pembuat', 'id_pengguna');
     }
 
-    public function slotDiblokir(): HasMany
-    {
-        return $this->hasMany(SlotTerblokir::class, 'id_pengguna', 'id_pengguna');
-    }
-
     public function pembayaranDiverifikasi(): HasMany
     {
         return $this->hasMany(Pembayaran::class, 'id_pemverifikasi', 'id_pengguna');

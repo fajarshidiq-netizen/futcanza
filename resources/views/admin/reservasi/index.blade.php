@@ -1,30 +1,30 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Reservasi — Futcanza')
+@section('title', 'Kelola Reservasi | Futcanza')
 @section('header', 'Daftar Reservasi')
 
 @section('content')
 <div class="space-y-5">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p class="text-sm text-slate-600">Pantau seluruh reservasi pelanggan, buat reservasi manual telepon/datang langsung, atau ubah status/jadwal.</p>
-        <a href="{{ route('admin.reservasi.create') }}" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 shrink-0">
+        <a href="{{ route('admin.reservasi.create') }}" class="inline-flex items-center justify-center rounded-xl bg-[#0B241E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#123A30] shrink-0">
             + Buat Reservasi Manual
         </a>
     </div>
 
-    <form method="GET" action="{{ route('admin.reservasi.index') }}" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <form method="GET" action="{{ route('admin.reservasi.index') }}" class="rounded-2xl border border-[#DCE7E1] bg-white p-4">
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 items-end">
             <div>
                 <label for="cari" class="block text-xs font-semibold text-slate-500">Kode / Nama / Telepon</label>
-                <input id="cari" name="cari" type="text" value="{{ $cari }}" placeholder="FTC-... atau nama" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <input id="cari" name="cari" type="text" value="{{ $cari }}" placeholder="FTC-... atau nama" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
             </div>
             <div>
                 <label for="tanggal" class="block text-xs font-semibold text-slate-500">Tanggal Main</label>
-                <input id="tanggal" name="tanggal" type="date" value="{{ $tanggal }}" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <input id="tanggal" name="tanggal" type="date" value="{{ $tanggal }}" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
             </div>
             <div>
                 <label for="id_lapangan" class="block text-xs font-semibold text-slate-500">Lapangan</label>
-                <select id="id_lapangan" name="id_lapangan" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <select id="id_lapangan" name="id_lapangan" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
                     <option value="">Semua Lapangan</option>
                     @foreach ($daftarLapangan as $lap)
                         <option value="{{ $lap->id_lapangan }}" @selected($idLapangan == $lap->id_lapangan)>{{ $lap->nama_lapangan }}</option>
@@ -33,7 +33,7 @@
             </div>
             <div>
                 <label for="status_reservasi" class="block text-xs font-semibold text-slate-500">Status</label>
-                <select id="status_reservasi" name="status_reservasi" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <select id="status_reservasi" name="status_reservasi" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
                     <option value="">Semua Status</option>
                     @foreach (\App\Models\Reservasi::DAFTAR_STATUS as $kode => $label)
                         <option value="{{ $kode }}" @selected($status === $kode)>{{ $label }}</option>
@@ -47,10 +47,10 @@
         </div>
     </form>
 
-    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+                <thead class="border-b border-[#DCE7E1] bg-[#F7FAF8] text-xs uppercase text-slate-500">
                     <tr>
                         <th class="px-4 py-3">Kode</th>
                         <th class="px-4 py-3">Pelanggan</th>
@@ -60,14 +60,14 @@
                         <th class="px-4 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200">
+                <tbody class="divide-y divide-[#E9F0EC]">
                     @forelse ($daftarReservasi as $item)
-                        <tr class="hover:bg-slate-50/70">
-                            <td class="px-4 py-3 font-mono text-xs font-bold text-slate-900">
+                        <tr class="hover:bg-[#F7FAF8]/70">
+                            <td class="px-4 py-3 font-mono text-xs font-bold text-[#0B241E]">
                                 {{ $item->kode_reservasi }}
                             </td>
                             <td class="px-4 py-3">
-                                <div class="font-semibold text-slate-900">{{ $item->pelanggan->nama_pelanggan }}</div>
+                                <div class="font-semibold text-[#0B241E]">{{ $item->pelanggan->nama_pelanggan }}</div>
                                 <div class="text-xs text-slate-500">{{ $item->pelanggan->nomor_telepon }}</div>
                             </td>
                             <td class="px-4 py-3">
@@ -78,16 +78,18 @@
                                 </div>
                             </td>
                             <td class="px-4 py-3">
-                                <div class="font-bold text-slate-900">{{ \App\Support\Format::rupiah($item->total_biaya) }}</div>
+                                <div class="font-bold text-[#0B241E]">{{ \App\Support\Format::rupiah($item->total_biaya) }}</div>
                                 <div class="text-xs text-emerald-700">DP: {{ \App\Support\Format::rupiah($item->nominal_dp) }}</div>
                             </td>
                             <td class="px-4 py-3">
                                 <x-status-badge :status="$item->status_reservasi" />
                             </td>
                             <td class="px-4 py-3 text-right">
-                                <a href="{{ route('admin.reservasi.show', $item) }}" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                                    Kelola
-                                </a>
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <a href="{{ route('admin.reservasi.show', $item) }}" class="rounded-lg border border-[#C9D8D1] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAF8]">
+                                        Kelola
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty

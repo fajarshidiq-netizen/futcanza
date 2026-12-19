@@ -3,10 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Lapangan;
+use App\Models\Pembayaran;
 use App\Models\Pelanggan;
 use App\Models\Pengguna;
 use App\Models\Reservasi;
-use App\Models\SlotTerblokir;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -39,59 +39,14 @@ class AdminOperasionalTest extends TestCase
         $this->assertSame('nonaktif', $lapangan->fresh()->status);
     }
 
-    public function test_admin_tidak_dapat_memblokir_slot_yang_sudah_punya_reservasi_aktif(): void
-    {
-        $admin = Pengguna::where('peran', 'admin')->firstOrFail();
-        $budi = Pengguna::where('email', 'budi@futcanza.test')->firstOrFail();
-        $lapangan = Lapangan::firstOrFail();
-        $besok = now()->addDay()->toDateString();
-
-        $this->actingAs($budi)->post('/pelanggan/reservasi', [
-            'id_lapangan' => $lapangan->id_lapangan,
-            'tanggal_main' => $besok,
-            'jam_mulai' => '14:00',
-            'lama_sewa' => 2,
-        ]);
-
-        // Coba blokir 15:00-17:00 yang beririsan
-        $response = $this->actingAs($admin)->post('/admin/blokir-slot', [
-            'id_lapangan' => $lapangan->id_lapangan,
-            'tanggal' => $besok,
-            'jam_mulai' => '15:00',
-            'jam_selesai' => '17:00',
-            'alasan' => 'Perawatan lampu',
-        ]);
-
-        $response->assertSessionHas('galat');
-        $this->assertSame(0, SlotTerblokir::count());
-
-        // Blokir slot yang kosong berhasil
-        $this->actingAs($admin)->post('/admin/blokir-slot', [
-            'id_lapangan' => $lapangan->id_lapangan,
-            'tanggal' => $besok,
-            'jam_mulai' => '09:00',
-            'jam_selesai' => '11:00',
-            'alasan' => 'Perawatan jaring',
-        ])->assertRedirect(route('admin.blokir-slot.index'));
-
-        $this->assertSame(1, SlotTerblokir::count());
-
-        // Pelanggan tidak dapat memesan slot yang diblokir
-        $this->actingAs($budi)->post('/pelanggan/reservasi', [
-            'id_lapangan' => $lapangan->id_lapangan,
-            'tanggal_main' => $besok,
-            'jam_mulai' => '10:00',
-            'lama_sewa' => 1,
-        ])->assertSessionHas('galat');
-    }
-
     public function test_admin_dapat_membuat_reservasi_manual_tanpa_akun_ubah_jadwal_dan_tandai_tidak_hadir(): void
     {
         $admin = Pengguna::where('peran', 'admin')->firstOrFail();
         $lapangan = Lapangan::firstOrFail();
         $besok = now()->addDay()->toDateString();
 
-        // Buat reservasi manual pelanggan walk-in tanpa akun
+        // Buat reservasi manual pelanggan walk-in tanpa akun, langsung dikonfirmasi
+        // dengan catatan pembayaran tunai otomatis (default opsi DP).
         $this->actingAs($admin)->post('/admin/reservasi', [
             'tipe_pelanggan' => 'baru',
             'nama_pelanggan' => 'Tamu Telepon',
@@ -108,6 +63,14 @@ class AdminOperasionalTest extends TestCase
 
         $reservasi = Reservasi::where('id_pelanggan', $pelanggan->id_pelanggan)->firstOrFail();
         $this->assertSame('dikonfirmasi', $reservasi->status_reservasi);
+        $this->assertSame('dp', $reservasi->opsi_pembayaran);
+
+        $pembayaran = Pembayaran::where('id_reservasi', $reservasi->id_reservasi)->firstOrFail();
+        $this->assertSame('dp', $pembayaran->jenis);
+        $this->assertSame('tunai', $pembayaran->metode);
+        $this->assertSame('disetujui', $pembayaran->status_verifikasi);
+        $this->assertSame($admin->id_pengguna, $pembayaran->id_pemverifikasi);
+        $this->assertEquals(30000.00, (float) $pembayaran->jumlah);
 
         // Ubah jadwal ke jam sibuk
         $this->actingAs($admin)->post("/admin/reservasi/{$reservasi->kode_reservasi}/jadwal", [
@@ -129,6 +92,65 @@ class AdminOperasionalTest extends TestCase
 
         $this->assertSame('tidak_hadir', $reservasi->fresh()->status_reservasi);
         $this->assertSame(1, $pelanggan->fresh()->jumlah_tidak_hadir);
-        $this->assertCount(3, $reservasi->riwayatTransaksi);
+        $this->assertCount(4, $reservasi->riwayatTransaksi);
+        $this->assertSame('tidak_hadir', $reservasi->riwayatTransaksi->first()->status_sesudah);
+    }
+
+    public function test_admin_dapat_membuat_reservasi_manual_lunas_dengan_pembayaran_tunai(): void
+    {
+        $admin = Pengguna::where('peran', 'admin')->firstOrFail();
+        $lapangan = Lapangan::firstOrFail();
+        $besok = now()->addDay()->toDateString();
+
+        $this->actingAs($admin)->post('/admin/reservasi', [
+            'tipe_pelanggan' => 'baru',
+            'nama_pelanggan' => 'Tamu Lunas',
+            'nomor_telepon' => '081900002222',
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $besok,
+            'jam_mulai' => '14:00',
+            'lama_sewa' => 1,
+            'status_awal' => 'dikonfirmasi',
+            'opsi_pembayaran' => 'lunas',
+        ])->assertRedirect();
+
+        $pelanggan = Pelanggan::where('nama_pelanggan', 'Tamu Lunas')->firstOrFail();
+        $reservasi = Reservasi::where('id_pelanggan', $pelanggan->id_pelanggan)->firstOrFail();
+
+        $this->assertSame('dikonfirmasi', $reservasi->status_reservasi);
+        $this->assertSame('lunas', $reservasi->opsi_pembayaran);
+        $this->assertSame(0.0, $reservasi->sisaTagihan());
+
+        $pembayaran = Pembayaran::where('id_reservasi', $reservasi->id_reservasi)->firstOrFail();
+        $this->assertSame('lunas', $pembayaran->jenis);
+        $this->assertSame('tunai', $pembayaran->metode);
+        $this->assertSame('disetujui', $pembayaran->status_verifikasi);
+        $this->assertEquals(100000.00, (float) $pembayaran->jumlah);
+    }
+
+    public function test_admin_dapat_membuat_reservasi_manual_menunggu_pembayaran_tanpa_pembayaran(): void
+    {
+        $admin = Pengguna::where('peran', 'admin')->firstOrFail();
+        $lapangan = Lapangan::firstOrFail();
+        $besok = now()->addDay()->toDateString();
+
+        $this->actingAs($admin)->post('/admin/reservasi', [
+            'tipe_pelanggan' => 'baru',
+            'nama_pelanggan' => 'Tamu Belum Bayar',
+            'nomor_telepon' => '081900003333',
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $besok,
+            'jam_mulai' => '15:00',
+            'lama_sewa' => 1,
+            'status_awal' => 'menunggu_pembayaran',
+            'opsi_pembayaran' => 'dp',
+        ])->assertRedirect();
+
+        $pelanggan = Pelanggan::where('nama_pelanggan', 'Tamu Belum Bayar')->firstOrFail();
+        $reservasi = Reservasi::where('id_pelanggan', $pelanggan->id_pelanggan)->firstOrFail();
+
+        $this->assertSame('menunggu_pembayaran', $reservasi->status_reservasi);
+        $this->assertNull($reservasi->batas_waktu_bayar);
+        $this->assertSame(0, Pembayaran::where('id_reservasi', $reservasi->id_reservasi)->count());
     }
 }

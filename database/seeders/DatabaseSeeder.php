@@ -161,11 +161,8 @@ class DatabaseSeeder extends Seeder
         // 4. Pengaturan awal (parameter rancangan)
         $pengaturanAwal = [
             'persentase_dp' => '30',
-            'batas_waktu_bayar_menit' => '120',
             'batas_ajukan_perubahan_jam' => '24',
-            'nama_bank' => 'BCA',
-            'nomor_rekening' => '1234567890',
-            'atas_nama_rekening' => 'Telaga Futsal Yogyakarta',
+            'ambang_sering_tidak_hadir' => '3',
         ];
 
         foreach ($pengaturanAwal as $kunci => $nilai) {

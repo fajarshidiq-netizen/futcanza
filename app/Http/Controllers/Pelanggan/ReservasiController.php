@@ -9,11 +9,13 @@ use App\Models\Pelanggan;
 use App\Models\Pengaturan;
 use App\Models\Reservasi;
 use App\Services\JadwalService;
+use App\Services\PembayaranService;
 use App\Services\ReservasiService;
 use App\Services\TarifService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -23,7 +25,8 @@ class ReservasiController extends Controller
     public function __construct(
         private readonly JadwalService $jadwalService,
         private readonly TarifService $tarifService,
-        private readonly ReservasiService $reservasiService
+        private readonly ReservasiService $reservasiService,
+        private readonly PembayaranService $pembayaranService
     ) {}
 
     public function index(Request $request): View
@@ -84,8 +87,6 @@ class ReservasiController extends Controller
             ])->with('galat', $e->getMessage());
         }
 
-        $menitBatas = (int) Pengaturan::ambil('batas_waktu_bayar_menit', 120);
-
         return view('pelanggan.reservasi.ringkasan', [
             'lapangan' => $lapangan,
             'tanggalMain' => $waktu['tanggal_main'],
@@ -93,7 +94,6 @@ class ReservasiController extends Controller
             'jamSelesai' => substr($waktu['jam_selesai'], 0, 5),
             'lamaSewa' => (int) $data['lama_sewa'],
             'hitung' => $hitung,
-            'menitBatas' => $menitBatas,
         ]);
     }
 
@@ -101,6 +101,7 @@ class ReservasiController extends Controller
     {
         $lapangan = Lapangan::findOrFail($request->integer('id_lapangan'));
         $pelanggan = $this->pastikanProfilPelanggan($request);
+        $opsiPembayaran = $request->input('opsi_pembayaran', 'dp');
 
         try {
             $reservasi = $this->reservasiService->buatReservasi(
@@ -111,7 +112,9 @@ class ReservasiController extends Controller
                 $request->input('jam_mulai'),
                 $request->integer('lama_sewa'),
                 'menunggu_pembayaran',
-                'Reservasi dibuat oleh pelanggan'
+                'Reservasi dibuat oleh pelanggan',
+                true,
+                $opsiPembayaran
             );
         } catch (DomainException $e) {
             return redirect()->route('lapangan.jadwal', [
@@ -122,25 +125,70 @@ class ReservasiController extends Controller
 
         $request->session()->forget('reservasi_tertunda');
 
-        return redirect()->route('pelanggan.reservasi.show', $reservasi)
-            ->with('sukses', "Reservasi {$reservasi->kode_reservasi} berhasil dibuat! Silakan lakukan transfer DP sebelum batas waktu berakhir.");
+        try {
+            $pembayaran = $this->pembayaranService->mulaiQris($reservasi, $request->user(), $opsiPembayaran);
+        } catch (DomainException $e) {
+            return redirect()->route('pelanggan.reservasi.show', $reservasi)
+                ->with('galat', 'Reservasi dibuat, tetapi pembayaran QRIS gagal disiapkan: ' . $e->getMessage());
+        }
+
+        return redirect()->route('pelanggan.pembayaran.qris', $pembayaran)
+            ->with('sukses', "Reservasi {$reservasi->kode_reservasi} berhasil dibuat. Selesaikan pembayaran QRIS untuk mengonfirmasi jadwal.");
     }
 
     public function show(Reservasi $reservasi): View
     {
         Gate::authorize('view', $reservasi);
 
-        $reservasi->load(['lapangan', 'pelanggan', 'rincian', 'riwayatTransaksi.pengguna', 'pembayaran']);
+        $reservasi->load([
+            'lapangan',
+            'pelanggan',
+            'rincian',
+            'riwayatTransaksi.pengguna',
+            'pembayaran.pemverifikasi',
+            'pengajuanPerubahan.pemroses',
+        ]);
 
-        $rekening = [
-            'bank' => Pengaturan::ambil('nama_bank', 'BCA'),
-            'nomor' => Pengaturan::ambil('nomor_rekening', '1234567890'),
-            'atas_nama' => Pengaturan::ambil('atas_nama_rekening', 'Telaga Futsal Yogyakarta'),
-        ];
+        $pembayaranMenunggu = $reservasi->pembayaran
+            ->where('metode', 'qris')
+            ->where('status_verifikasi', 'menunggu')
+            ->sortByDesc('id_pembayaran')
+            ->first();
+
+        $qrisTerakhirDitolak = $reservasi->pembayaran
+            ->where('metode', 'qris')
+            ->where('status_verifikasi', 'ditolak')
+            ->sortByDesc('id_pembayaran')
+            ->first();
+
+        $batasJam = max(0, (int) Pengaturan::ambil('batas_ajukan_perubahan_jam', 24));
+        $waktuMain = Carbon::parse(
+            $reservasi->tanggal_main->toDateString() . ' ' . substr($reservasi->jam_mulai, 0, 8)
+        );
+        $sisaMenit = now()->diffInMinutes($waktuMain, false);
+        $adaPengajuanMenunggu = $reservasi->pengajuanPerubahan
+            ->contains(fn ($item) => $item->status === 'menunggu');
+
+        $alasanTidakBisaAjukan = null;
+
+        if (! in_array($reservasi->status_reservasi, Reservasi::STATUS_AKTIF, true)) {
+            $alasanTidakBisaAjukan = 'Reservasi sudah tidak aktif sehingga tidak dapat diajukan pembatalan/perubahan.';
+        } elseif ($adaPengajuanMenunggu) {
+            $alasanTidakBisaAjukan = 'Masih ada pengajuan yang menunggu diproses admin.';
+        } elseif ($sisaMenit < $batasJam * 60) {
+            $alasanTidakBisaAjukan = sprintf(
+                'Pengajuan hanya dapat dilakukan minimal %d jam sebelum jadwal main.',
+                $batasJam
+            );
+        }
 
         return view('pelanggan.reservasi.show', [
             'reservasi' => $reservasi,
-            'rekening' => $rekening,
+            'pembayaranMenunggu' => $pembayaranMenunggu,
+            'qrisTerakhirDitolak' => $qrisTerakhirDitolak,
+            'batasAjukanJam' => $batasJam,
+            'bisaAjukanPerubahan' => $alasanTidakBisaAjukan === null,
+            'alasanTidakBisaAjukan' => $alasanTidakBisaAjukan,
         ]);
     }
 

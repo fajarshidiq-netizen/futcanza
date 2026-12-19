@@ -15,18 +15,13 @@
         ],
         'tutup' => [
             'label' => 'Tutup',
-            'kelas' => 'bg-slate-700 text-white border-slate-800',
-            'titik' => 'bg-slate-300',
-        ],
-        'diblokir' => [
-            'label' => 'Diblokir',
-            'kelas' => 'bg-slate-700 text-white border-slate-800',
-            'titik' => 'bg-slate-300',
+            'kelas' => 'bg-[#EDF1EF] text-slate-600 border-[#D6DFDB]',
+            'titik' => 'bg-slate-400',
         ],
         'dipilih' => [
             'label' => 'Dipilih',
-            'kelas' => 'bg-blue-600 text-white border-blue-700',
-            'titik' => 'bg-blue-200',
+            'kelas' => 'bg-[#0B241E] text-white border-[#0B241E]',
+            'titik' => 'bg-emerald-400',
         ],
 
         // Status Reservasi
@@ -59,6 +54,23 @@
             'label' => 'Tidak Hadir',
             'kelas' => 'bg-rose-100 text-rose-800 border-rose-300',
             'titik' => 'bg-rose-600',
+        ],
+
+        // Status Verifikasi Pembayaran / Pengajuan
+        'menunggu' => [
+            'label' => 'Menunggu',
+            'kelas' => 'bg-orange-100 text-orange-900 border-orange-300',
+            'titik' => 'bg-orange-500',
+        ],
+        'disetujui' => [
+            'label' => 'Disetujui',
+            'kelas' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
+            'titik' => 'bg-emerald-500',
+        ],
+        'ditolak' => [
+            'label' => 'Ditolak',
+            'kelas' => 'bg-rose-100 text-rose-800 border-rose-300',
+            'titik' => 'bg-rose-500',
         ],
 
         // Status Lapangan

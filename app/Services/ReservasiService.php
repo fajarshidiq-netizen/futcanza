@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Lapangan;
 use App\Models\Pelanggan;
+use App\Models\Pembayaran;
 use App\Models\Pengaturan;
 use App\Models\Pengguna;
 use App\Models\Reservasi;
@@ -32,7 +33,8 @@ class ReservasiService
         int $lamaSewa,
         string $statusAwal = 'menunggu_pembayaran',
         string $keteranganAwal = 'Reservasi dibuat',
-        bool $ketatWaktuSekarang = true
+        bool $ketatWaktuSekarang = true,
+        string $opsiPembayaran = 'dp'
     ): Reservasi {
         return DB::transaction(function () use (
             $lapangan,
@@ -43,7 +45,8 @@ class ReservasiService
             $lamaSewa,
             $statusAwal,
             $keteranganAwal,
-            $ketatWaktuSekarang
+            $ketatWaktuSekarang,
+            $opsiPembayaran
         ) {
             $waktu = $this->jadwalService->validasiDanCekBentrok(
                 $lapangan,
@@ -55,7 +58,6 @@ class ReservasiService
             );
 
             $hitung = $this->tarifService->hitungRincian($lapangan, $waktu['jam_mulai'], $lamaSewa);
-            $menitBatas = max(1, (int) Pengaturan::ambil('batas_waktu_bayar_menit', 120));
 
             $reservasi = Reservasi::create([
                 'kode_reservasi' => $this->generateKodeUnik(),
@@ -67,7 +69,8 @@ class ReservasiService
                 'lama_sewa' => $lamaSewa,
                 'total_biaya' => $hitung['total_biaya'],
                 'nominal_dp' => $hitung['nominal_dp'],
-                'batas_waktu_bayar' => now()->addMinutes($menitBatas),
+                'opsi_pembayaran' => $opsiPembayaran === 'lunas' ? 'lunas' : 'dp',
+                'batas_waktu_bayar' => null,
                 'status_reservasi' => $statusAwal,
                 'id_pembuat' => $pembuat->id_pengguna,
             ]);
@@ -111,8 +114,19 @@ class ReservasiService
             $statusSebelum = $terkunci->status_reservasi;
 
             if ($statusBaru === 'tidak_hadir' && $statusSebelum !== 'tidak_hadir') {
-                Pelanggan::where('id_pelanggan', $terkunci->id_pelanggan)
-                    ->increment('jumlah_tidak_hadir');
+                $pelanggan = Pelanggan::where('id_pelanggan', $terkunci->id_pelanggan)
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($pelanggan) {
+                    $pelanggan->increment('jumlah_tidak_hadir');
+
+                    $ambang = max(1, (int) Pengaturan::ambil('ambang_sering_tidak_hadir', 3));
+
+                    if ((int) $pelanggan->fresh()->jumlah_tidak_hadir >= $ambang) {
+                        $pelanggan->update(['sering_tidak_hadir' => true]);
+                    }
+                }
             }
 
             $terkunci->status_reservasi = $statusBaru;
@@ -198,6 +212,16 @@ class ReservasiService
                     'tarif_diterapkan' => $baris['tarif_diterapkan'],
                 ]);
             }
+
+            // Nominal bisa berubah setelah jadwal diubah; QRIS lama tidak boleh dipakai lagi.
+            Pembayaran::where('id_reservasi', $terkunci->id_reservasi)
+                ->where('metode', 'qris')
+                ->where('status_verifikasi', 'menunggu')
+                ->update([
+                    'status_verifikasi' => 'ditolak',
+                    'alasan_penolakan' => 'Jadwal reservasi berubah. Silakan buat pembayaran QRIS baru.',
+                    'waktu_verifikasi' => now(),
+                ]);
 
             RiwayatTransaksi::create([
                 'id_reservasi' => $terkunci->id_reservasi,

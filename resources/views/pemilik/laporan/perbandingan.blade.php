@@ -25,7 +25,7 @@
             return 'text-slate-500';
         }
 
-        return $nilai > 0 ? 'text-emerald-700' : 'text-rose-700';
+        return $nilai > 0 ? 'text-blue-700' : 'text-rose-700';
     };
 
     $labelLapangan = array_column($laporan['per_lapangan'], 'nama_lapangan');
@@ -43,8 +43,8 @@
         'periode' => $periode,
     ])
 
-    <section class="relative overflow-hidden rounded-3xl bg-[#0B241E] px-6 py-7 text-white shadow-sm sm:px-8">
-        <svg class="pointer-events-none absolute -right-14 -top-20 h-[360px] w-[360px] text-emerald-300/10" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+    <section class="relative overflow-hidden rounded-3xl bg-[#10233F] px-6 py-7 text-white shadow-sm sm:px-8">
+        <svg class="pointer-events-none absolute -right-14 -top-20 h-[360px] w-[360px] text-blue-300/10" viewBox="0 0 360 360" fill="none" aria-hidden="true">
             <rect x="1" y="1" width="358" height="358" rx="26" stroke="currentColor" stroke-width="3"/>
             <line x1="180" y1="1" x2="180" y2="359" stroke="currentColor" stroke-width="3"/>
             <circle cx="180" cy="180" r="64" stroke="currentColor" stroke-width="3"/>
@@ -54,17 +54,17 @@
 
         <div class="relative grid gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:items-stretch">
             <div class="max-w-2xl">
-                <p class="text-sm font-medium text-emerald-200/80">
+                <p class="text-sm font-medium text-blue-200/80">
                     Pendapatan periode B, {{ \App\Support\Format::tanggal($periodeB['mulai']) }} s.d. {{ \App\Support\Format::tanggal($periodeB['selesai']) }}
                 </p>
                 <div class="mt-3 font-display text-5xl font-bold leading-none tabular-nums sm:text-6xl">{{ \App\Support\Format::rupiah($periodeB['pendapatan']) }}</div>
                 <div class="mt-4 flex flex-wrap items-center gap-2.5 text-sm">
-                    <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold {{ ($metrikPendapatan['perubahan_persen'] ?? null) !== null && $metrikPendapatan['perubahan_persen'] < 0 ? 'text-rose-200' : 'text-emerald-200' }}">
+                    <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold {{ ($metrikPendapatan['perubahan_persen'] ?? null) !== null && $metrikPendapatan['perubahan_persen'] < 0 ? 'text-rose-200' : 'text-blue-200' }}">
                         {{ $formatPerubahan($metrikPendapatan['perubahan_persen'] ?? null) }} dibanding periode A
                     </span>
-                    <span class="text-emerald-50/75">Periode A: {{ \App\Support\Format::rupiah($periodeA['pendapatan']) }}</span>
+                    <span class="text-blue-50/75">Periode A: {{ \App\Support\Format::rupiah($periodeA['pendapatan']) }}</span>
                 </div>
-                <p class="mt-4 max-w-xl text-xs leading-relaxed text-emerald-100/55">
+                <p class="mt-4 max-w-xl text-xs leading-relaxed text-blue-100/55">
                     Periode A berjalan {{ \App\Support\Format::tanggal($periodeA['mulai']) }} s.d. {{ \App\Support\Format::tanggal($periodeA['selesai']) }}.
                     Perbandingan memakai definisi yang sama dengan laporan pendapatan dan okupansi, yaitu pembayaran disetujui serta reservasi dikonfirmasi atau selesai.
                 </p>
@@ -72,27 +72,27 @@
 
             <div class="grid gap-3 sm:grid-cols-2">
                 <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <div class="text-xs font-medium text-emerald-100/60">Okupansi periode B</div>
-                    <div class="mt-2 font-display text-4xl font-bold leading-none text-emerald-300 tabular-nums">{{ \App\Support\Format::persen($periodeB['okupansi_persen']) }}</div>
-                    <div class="mt-2 text-xs text-emerald-100/60">Periode A: {{ \App\Support\Format::persen($periodeA['okupansi_persen']) }}</div>
+                    <div class="text-xs font-medium text-blue-100/60">Okupansi periode B</div>
+                    <div class="mt-2 font-display text-4xl font-bold leading-none text-blue-300 tabular-nums">{{ \App\Support\Format::persen($periodeB['okupansi_persen']) }}</div>
+                    <div class="mt-2 text-xs text-blue-100/60">Periode A: {{ \App\Support\Format::persen($periodeA['okupansi_persen']) }}</div>
                 </div>
                 <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <div class="text-xs font-medium text-emerald-100/60">Reservasi terpakai periode B</div>
+                    <div class="text-xs font-medium text-blue-100/60">Reservasi terpakai periode B</div>
                     <div class="mt-2 font-display text-4xl font-bold leading-none tabular-nums">{{ \App\Support\Format::angka($periodeB['reservasi_terpakai']) }}</div>
-                    <div class="mt-2 text-xs text-emerald-100/60">Periode A: {{ \App\Support\Format::angka($periodeA['reservasi_terpakai']) }}</div>
+                    <div class="mt-2 text-xs text-blue-100/60">Periode A: {{ \App\Support\Format::angka($periodeA['reservasi_terpakai']) }}</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="overflow-hidden rounded-3xl border border-[#DCE7E1] bg-white">
-        <div class="border-b border-[#E3ECE7] px-5 py-4 sm:px-6">
-            <h2 class="font-display text-2xl font-bold text-[#0B241E]">Ringkasan perbandingan</h2>
+    <section class="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white">
+        <div class="border-b border-[#E4ECF5] px-5 py-4 sm:px-6">
+            <h2 class="font-display text-2xl font-bold text-[#10233F]">Ringkasan perbandingan</h2>
             <p class="text-xs text-slate-500">Nilai periode A, periode B, dan besar perubahannya untuk setiap indikator.</p>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-[#E3ECE7] bg-[#F7FAF8] text-xs text-slate-500">
+                <thead class="border-b border-[#E4ECF5] bg-[#F7FAFD] text-xs text-slate-500">
                     <tr>
                         <th class="px-5 py-3 font-semibold sm:px-6">Indikator</th>
                         <th class="px-5 py-3 text-right font-semibold sm:px-6">Periode A</th>
@@ -100,34 +100,34 @@
                         <th class="px-5 py-3 text-right font-semibold sm:px-6">Perubahan</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#E9F0EC]">
+                <tbody class="divide-y divide-[#E9F0F8]">
                     @foreach ($laporan['perbandingan'] as $baris)
-                        <tr class="hover:bg-[#F8FBF9]">
+                        <tr class="hover:bg-[#F8FBFE]">
                             <td class="px-5 py-3 font-medium text-slate-700 sm:px-6">{{ $baris['label'] }}</td>
                             <td class="px-5 py-3 text-right tabular-nums text-slate-600 sm:px-6">{{ $formatNilai((float) $baris['nilai_a'], $baris['format']) }}</td>
-                            <td class="px-5 py-3 text-right font-semibold tabular-nums text-[#0B241E] sm:px-6">{{ $formatNilai((float) $baris['nilai_b'], $baris['format']) }}</td>
+                            <td class="px-5 py-3 text-right font-semibold tabular-nums text-[#10233F] sm:px-6">{{ $formatNilai((float) $baris['nilai_b'], $baris['format']) }}</td>
                             <td class="px-5 py-3 text-right font-semibold tabular-nums sm:px-6 {{ $kelasPerubahan($baris['perubahan_persen']) }}">{{ $formatPerubahan($baris['perubahan_persen']) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
         </div>
-        <div class="border-t border-[#E9F0EC] px-5 py-3 text-[11px] leading-relaxed text-slate-500 sm:px-6">
+        <div class="border-t border-[#E9F0F8] px-5 py-3 text-[11px] leading-relaxed text-slate-500 sm:px-6">
             Perubahan dihitung dari selisih periode B terhadap periode A. Tanda minus berarti periode B lebih rendah. Perubahan tidak dapat dihitung bila nilai periode A nol.
         </div>
     </section>
 
     <div class="grid gap-6 xl:grid-cols-2">
-        <section class="rounded-3xl border border-[#DCE7E1] bg-white p-5 sm:p-6">
-            <h2 class="font-display text-2xl font-bold text-[#0B241E]">Pendapatan per lapangan</h2>
+        <section class="rounded-3xl border border-[#DCE5F0] bg-white p-5 sm:p-6">
+            <h2 class="font-display text-2xl font-bold text-[#10233F]">Pendapatan per lapangan</h2>
             <p class="mt-0.5 text-xs text-slate-500">Perbandingan pendapatan disetujui antara periode A dan periode B.</p>
             <div class="mt-4 h-72">
                 <canvas id="grafikPendapatanLapangan" role="img" aria-label="Grafik perbandingan pendapatan per lapangan antara periode A dan periode B"></canvas>
             </div>
         </section>
 
-        <section class="rounded-3xl border border-[#DCE7E1] bg-white p-5 sm:p-6">
-            <h2 class="font-display text-2xl font-bold text-[#0B241E]">Okupansi per lapangan</h2>
+        <section class="rounded-3xl border border-[#DCE5F0] bg-white p-5 sm:p-6">
+            <h2 class="font-display text-2xl font-bold text-[#10233F]">Okupansi per lapangan</h2>
             <p class="mt-0.5 text-xs text-slate-500">Tingkat pemakaian jam tiap lapangan pada kedua periode.</p>
             <div class="mt-4 h-72">
                 <canvas id="grafikOkupansiLapangan" role="img" aria-label="Grafik perbandingan okupansi per lapangan antara periode A dan periode B"></canvas>
@@ -135,14 +135,14 @@
         </section>
     </div>
 
-    <section class="overflow-hidden rounded-3xl border border-[#DCE7E1] bg-white">
-        <div class="border-b border-[#E3ECE7] px-5 py-4 sm:px-6">
-            <h2 class="font-display text-2xl font-bold text-[#0B241E]">Perbandingan per lapangan</h2>
+    <section class="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white">
+        <div class="border-b border-[#E4ECF5] px-5 py-4 sm:px-6">
+            <h2 class="font-display text-2xl font-bold text-[#10233F]">Perbandingan per lapangan</h2>
             <p class="text-xs text-slate-500">Pendapatan dan okupansi masing-masing lapangan pada periode A dan periode B.</p>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-[#E3ECE7] bg-[#F7FAF8] text-xs text-slate-500">
+                <thead class="border-b border-[#E4ECF5] bg-[#F7FAFD] text-xs text-slate-500">
                     <tr>
                         <th class="px-5 py-3 font-semibold sm:px-6">Lapangan</th>
                         <th class="px-5 py-3 text-right font-semibold sm:px-6">Pendapatan A</th>
@@ -152,15 +152,15 @@
                         <th class="px-5 py-3 text-right font-semibold sm:px-6">Okupansi B</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#E9F0EC]">
+                <tbody class="divide-y divide-[#E9F0F8]">
                     @forelse ($laporan['per_lapangan'] as $baris)
-                        <tr class="hover:bg-[#F8FBF9]">
+                        <tr class="hover:bg-[#F8FBFE]">
                             <td class="px-5 py-3 font-medium text-slate-700 sm:px-6">{{ $baris['nama_lapangan'] }}</td>
                             <td class="px-5 py-3 text-right tabular-nums text-slate-600 sm:px-6">{{ \App\Support\Format::rupiah($baris['pendapatan_a']) }}</td>
-                            <td class="px-5 py-3 text-right font-semibold tabular-nums text-[#0B241E] sm:px-6">{{ \App\Support\Format::rupiah($baris['pendapatan_b']) }}</td>
+                            <td class="px-5 py-3 text-right font-semibold tabular-nums text-[#10233F] sm:px-6">{{ \App\Support\Format::rupiah($baris['pendapatan_b']) }}</td>
                             <td class="px-5 py-3 text-right font-semibold tabular-nums sm:px-6 {{ $kelasPerubahan($baris['perubahan_pendapatan_persen']) }}">{{ $formatPerubahan($baris['perubahan_pendapatan_persen']) }}</td>
                             <td class="px-5 py-3 text-right tabular-nums text-slate-600 sm:px-6">{{ \App\Support\Format::persen($baris['okupansi_a']) }}</td>
-                            <td class="px-5 py-3 text-right font-semibold tabular-nums text-[#0B241E] sm:px-6">{{ \App\Support\Format::persen($baris['okupansi_b']) }}</td>
+                            <td class="px-5 py-3 text-right font-semibold tabular-nums text-[#10233F] sm:px-6">{{ \App\Support\Format::persen($baris['okupansi_b']) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -181,9 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof Chart === 'undefined') return;
 
     Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
-    Chart.defaults.color = '#5B6E66';
+    Chart.defaults.color = '#64748B';
 
-    const grid = { color: '#E6EFEA' };
+    const grid = { color: '#E6EDF6' };
     const labelLapangan = @json($labelLapangan);
     const pendapatanA = @json($pendapatanA);
     const pendapatanB = @json($pendapatanB);
@@ -203,16 +203,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     {
                         label: 'Periode A',
                         data: pendapatanA,
-                        backgroundColor: '#9CC9B8',
-                        hoverBackgroundColor: '#7BBFA5',
+                        backgroundColor: '#60A5FA',
+                        hoverBackgroundColor: '#93C5FD',
                         borderRadius: 6,
                         maxBarThickness: 36,
                     },
                     {
                         label: 'Periode B',
                         data: pendapatanB,
-                        backgroundColor: '#0E7A5F',
-                        hoverBackgroundColor: '#0B614C',
+                        backgroundColor: '#2563EB',
+                        hoverBackgroundColor: '#1D4ED8',
                         borderRadius: 6,
                         maxBarThickness: 36,
                     },
@@ -242,16 +242,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     {
                         label: 'Periode A',
                         data: okupansiA,
-                        backgroundColor: '#9CC9B8',
-                        hoverBackgroundColor: '#7BBFA5',
+                        backgroundColor: '#60A5FA',
+                        hoverBackgroundColor: '#93C5FD',
                         borderRadius: 6,
                         maxBarThickness: 36,
                     },
                     {
                         label: 'Periode B',
                         data: okupansiB,
-                        backgroundColor: '#0E7A5F',
-                        hoverBackgroundColor: '#0B614C',
+                        backgroundColor: '#2563EB',
+                        hoverBackgroundColor: '#1D4ED8',
                         borderRadius: 6,
                         maxBarThickness: 36,
                     },

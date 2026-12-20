@@ -6,25 +6,25 @@
 @section('content')
 <div class="space-y-6">
     <div>
-        <a href="{{ route('admin.reservasi.index') }}" class="text-sm font-medium text-emerald-700 hover:underline">&larr; Kembali ke Daftar Reservasi</a>
+        <a href="{{ route('admin.reservasi.index') }}" class="text-sm font-medium text-blue-700 hover:underline">&larr; Kembali ke Daftar Reservasi</a>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-12 items-start">
         <!-- Info Reservasi & Rincian -->
         <div class="lg:col-span-7 space-y-6">
-            <div class="rounded-2xl border border-[#DCE7E1] bg-white p-6 space-y-5">
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <div class="text-xs text-slate-500">Kode Reservasi</div>
-                        <div class="font-mono text-2xl font-extrabold text-[#0B241E]">{{ $reservasi->kode_reservasi }}</div>
+                        <div class="font-mono text-2xl font-extrabold text-[#10233F]">{{ $reservasi->kode_reservasi }}</div>
                     </div>
                     <x-status-badge :status="$reservasi->status_reservasi" ukuran="md" />
                 </div>
 
-                <div class="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#F7FAF8] p-4 text-sm">
+                <div class="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#F7FAFD] p-4 text-sm">
                     <div>
                         <div class="text-xs text-slate-500">Pelanggan</div>
-                        <div class="font-bold text-[#0B241E]">{{ $reservasi->pelanggan->nama_pelanggan }}</div>
+                        <div class="font-bold text-[#10233F]">{{ $reservasi->pelanggan->nama_pelanggan }}</div>
                         <div class="text-xs text-slate-500">{{ $reservasi->pelanggan->nomor_telepon }}</div>
                         @if ($reservasi->pelanggan->jumlah_tidak_hadir > 0)
                             <div class="mt-1 inline-block rounded bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -34,7 +34,7 @@
                     </div>
                     <div>
                         <div class="text-xs text-slate-500">Lapangan &amp; Jadwal</div>
-                        <div class="font-bold text-[#0B241E]">{{ $reservasi->lapangan->nama_lapangan }}</div>
+                        <div class="font-bold text-[#10233F]">{{ $reservasi->lapangan->nama_lapangan }}</div>
                         <div class="text-xs text-slate-700">
                             {{ \App\Support\Format::tanggalHari($reservasi->tanggal_main) }}<br>
                             {{ \App\Support\Format::jam($reservasi->jam_mulai) }} – {{ \App\Support\Format::jam($reservasi->jam_selesai) }} WIB ({{ $reservasi->lama_sewa }} jam)
@@ -42,8 +42,8 @@
                     </div>
                     <div>
                         <div class="text-xs text-slate-500">Total Biaya / DP</div>
-                        <div class="font-bold text-[#0B241E]">{{ \App\Support\Format::rupiah($reservasi->total_biaya) }}</div>
-                        <div class="text-xs text-emerald-700 font-semibold">DP: {{ \App\Support\Format::rupiah($reservasi->nominal_dp) }}</div>
+                        <div class="font-bold text-[#10233F]">{{ \App\Support\Format::rupiah($reservasi->total_biaya) }}</div>
+                        <div class="text-xs text-blue-700 font-semibold">DP: {{ \App\Support\Format::rupiah($reservasi->nominal_dp) }}</div>
                     </div>
                     <div>
                         <div class="text-xs text-slate-500">Opsi Pembayaran</div>
@@ -55,16 +55,16 @@
 
                 <div>
                     <h2 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Rincian Tarif Per Jam</h2>
-                    <div class="overflow-hidden rounded-xl border border-[#DCE7E1]">
+                    <div class="overflow-hidden rounded-xl border border-[#DCE5F0]">
                         <table class="w-full text-sm">
-                            <thead class="bg-[#F7FAF8] text-left text-xs uppercase text-slate-500">
+                            <thead class="bg-[#F7FAFD] text-left text-xs uppercase text-slate-500">
                                 <tr>
                                     <th class="px-4 py-2">Jam</th>
                                     <th class="px-4 py-2">Kategori</th>
                                     <th class="px-4 py-2 text-right">Tarif</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-[#E9F0EC]">
+                            <tbody class="divide-y divide-[#E9F0F8]">
                                 @foreach ($reservasi->rincian as $item)
                                     <tr>
                                         <td class="px-4 py-2 font-medium">{{ \App\Support\Format::jam($item->jam_mulai) }}</td>
@@ -81,13 +81,13 @@
                     <h2 class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Pembayaran</h2>
 
                     <div class="mb-3 grid grid-cols-3 gap-2 text-center">
-                        <div class="rounded-xl border border-[#DCE7E1] bg-[#F7FAF8] p-2.5">
+                        <div class="rounded-xl border border-[#DCE5F0] bg-[#F7FAFD] p-2.5">
                             <div class="text-[11px] font-semibold text-slate-500">Total Biaya</div>
-                            <div class="text-sm font-extrabold text-[#0B241E]">{{ \App\Support\Format::rupiah($reservasi->total_biaya) }}</div>
+                            <div class="text-sm font-extrabold text-[#10233F]">{{ \App\Support\Format::rupiah($reservasi->total_biaya) }}</div>
                         </div>
-                        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2.5">
-                            <div class="text-[11px] font-semibold text-emerald-700">Dibayar</div>
-                            <div class="text-sm font-extrabold text-emerald-900">{{ \App\Support\Format::rupiah($totalDibayar) }}</div>
+                        <div class="rounded-xl border border-blue-200 bg-blue-50 p-2.5">
+                            <div class="text-[11px] font-semibold text-blue-700">Dibayar</div>
+                            <div class="text-sm font-extrabold text-blue-900">{{ \App\Support\Format::rupiah($totalDibayar) }}</div>
                         </div>
                         <div class="rounded-xl border border-amber-200 bg-amber-50 p-2.5">
                             <div class="text-[11px] font-semibold text-amber-700">Sisa Tagihan</div>
@@ -98,13 +98,13 @@
                     @if ($reservasi->pembayaran->isNotEmpty())
                         <div class="space-y-2">
                             @foreach ($reservasi->pembayaran as $pembayaran)
-                                <div class="rounded-xl border border-[#DCE7E1] bg-white p-3 text-xs">
+                                <div class="rounded-xl border border-[#DCE5F0] bg-white p-3 text-xs">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         @php
                                             $labelJenis = ['dp' => 'DP', 'lunas' => 'Lunas', 'pelunasan' => 'Pelunasan'][$pembayaran->jenis] ?? strtoupper($pembayaran->jenis);
                                             $labelMetode = ['qris' => 'QRIS', 'tunai' => 'Tunai', 'transfer' => 'Transfer'][$pembayaran->metode] ?? ucfirst($pembayaran->metode);
                                         @endphp
-                                        <span class="font-semibold text-[#0B241E]">{{ $labelJenis }} · {{ $labelMetode }}</span>
+                                        <span class="font-semibold text-[#10233F]">{{ $labelJenis }} · {{ $labelMetode }}</span>
                                         <x-status-badge :status="$pembayaran->status_verifikasi" />
                                     </div>
                                     <div class="mt-1 flex items-center justify-between gap-2">
@@ -133,16 +133,16 @@
 
             <!-- Pengajuan Pembatalan / Perubahan -->
             @if ($reservasi->pengajuanPerubahan->isNotEmpty())
-                <div class="rounded-2xl border border-[#DCE7E1] bg-white p-5">
+                <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
                     <div class="mb-3 flex items-center justify-between gap-2">
-                        <h2 class="text-base font-bold text-[#0B241E]">Pengajuan Pelanggan</h2>
-                        <a href="{{ route('admin.pengajuan.index') }}" class="text-xs font-semibold text-emerald-700 hover:underline">Kelola semua</a>
+                        <h2 class="text-base font-bold text-[#10233F]">Pengajuan Pelanggan</h2>
+                        <a href="{{ route('admin.pengajuan.index') }}" class="text-xs font-semibold text-blue-700 hover:underline">Kelola semua</a>
                     </div>
                     <div class="space-y-2">
                         @foreach ($reservasi->pengajuanPerubahan as $pengajuan)
-                            <div class="rounded-xl border border-[#DCE7E1] bg-[#F7FAF8] p-3 text-sm">
+                            <div class="rounded-xl border border-[#DCE5F0] bg-[#F7FAFD] p-3 text-sm">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="font-semibold text-[#0B241E]">{{ $pengajuan->jenis === 'pembatalan' ? 'Pembatalan' : 'Perubahan Jadwal' }}</span>
+                                    <span class="font-semibold text-[#10233F]">{{ $pengajuan->jenis === 'pembatalan' ? 'Pembatalan' : 'Perubahan Jadwal' }}</span>
                                     <x-status-badge :status="$pengajuan->status" />
                                 </div>
                                 @if ($pengajuan->jenis === 'perubahan_jadwal')
@@ -168,11 +168,11 @@
             @endif
 
             <!-- Riwayat Status -->
-            <div class="rounded-2xl border border-[#DCE7E1] bg-white p-6">
-                <h2 class="text-base font-bold text-[#0B241E] mb-4">Riwayat Transaksi</h2>
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6">
+                <h2 class="text-base font-bold text-[#10233F] mb-4">Riwayat Transaksi</h2>
                 <ol class="space-y-3">
                     @foreach ($reservasi->riwayatTransaksi as $riwayat)
-                        <li class="border-l-2 border-emerald-500 pl-4 text-sm">
+                        <li class="border-l-2 border-blue-500 pl-4 text-sm">
                             <div class="flex items-center gap-2">
                                 <x-status-badge :status="$riwayat->status_sesudah" />
                                 <span class="text-xs text-slate-400">{{ \App\Support\Format::tanggalWaktu($riwayat->waktu_perubahan) }}</span>
@@ -217,9 +217,9 @@
                     <p class="text-sm text-orange-800">Reservasi lama ini menunggu tindakan admin. Konfirmasi melalui panel Tindakan Status di bawah bila pembayaran sudah diterima.</p>
                 </div>
             @elseif ($jenisTersedia !== [])
-                <div class="rounded-2xl border border-[#DCE7E1] bg-white p-5 space-y-4">
+                <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5 space-y-4">
                     <div>
-                        <h2 class="text-base font-bold text-[#0B241E]">Catat Pembayaran Tunai</h2>
+                        <h2 class="text-base font-bold text-[#10233F]">Catat Pembayaran Tunai</h2>
                         <p class="mt-1 text-xs text-slate-500">Pembayaran tunai di lokasi dicatat admin tanpa unggah bukti. DP/lunas langsung mengonfirmasi reservasi.</p>
                     </div>
 
@@ -245,7 +245,7 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="jenis_pembayaran" class="block text-xs font-semibold text-slate-500">Jenis Pembayaran</label>
-                                <select id="jenis_pembayaran" name="jenis" x-model="jenis" @change="gantiJenis()" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                                <select id="jenis_pembayaran" name="jenis" x-model="jenis" @change="gantiJenis()" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                                     @foreach ($jenisTersedia as $kode => $label)
                                         <option value="{{ $kode }}" @selected($jenisDefault === $kode)>{{ $label }}</option>
                                     @endforeach
@@ -253,12 +253,12 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500">Metode</label>
-                                <div class="mt-1 rounded-lg border border-[#DCE7E1] bg-[#F7FAF8] px-3 py-2 text-sm font-semibold text-slate-700">Tunai</div>
+                                <div class="mt-1 rounded-lg border border-[#DCE5F0] bg-[#F7FAFD] px-3 py-2 text-sm font-semibold text-slate-700">Tunai</div>
                             </div>
                         </div>
                         <div>
                             <label for="jumlah_pembayaran" class="block text-xs font-semibold text-slate-500">Jumlah (Rp)</label>
-                            <input id="jumlah_pembayaran" name="jumlah" type="number" min="1" step="500" x-model.number="jumlah" value="{{ old('jumlah', (int) $jumlahDefault) }}" required class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                            <input id="jumlah_pembayaran" name="jumlah" type="number" min="1" step="500" x-model.number="jumlah" value="{{ old('jumlah', (int) $jumlahDefault) }}" required class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                             <p class="mt-1 text-[11px] text-slate-500">
                                 @if ($reservasi->status_reservasi === 'menunggu_pembayaran')
                                     DP: {{ \App\Support\Format::rupiah($reservasi->nominal_dp) }} · Lunas: {{ \App\Support\Format::rupiah($reservasi->total_biaya) }}
@@ -269,7 +269,7 @@
                         </div>
                         <div>
                             <label for="catatan_pembayaran" class="block text-xs font-semibold text-slate-500">Catatan (opsional)</label>
-                            <input id="catatan_pembayaran" name="catatan" type="text" value="{{ old('catatan') }}" placeholder="Contoh: dibayar tunai di kasir" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                            <input id="catatan_pembayaran" name="catatan" type="text" value="{{ old('catatan') }}" placeholder="Contoh: dibayar tunai di kasir" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                         </div>
                         <x-btn-primary class="w-full" loadingText="Menyimpan...">Catat Pembayaran Tunai</x-btn-primary>
                     </form>
@@ -278,8 +278,8 @@
 
             @if (in_array($reservasi->status_reservasi, \App\Models\Reservasi::STATUS_AKTIF, true))
                 <!-- Aksi Status -->
-                <div class="rounded-2xl border border-[#DCE7E1] bg-white p-5 space-y-4">
-                    <h2 class="text-base font-bold text-[#0B241E]">Tindakan Status</h2>
+                <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5 space-y-4">
+                    <h2 class="text-base font-bold text-[#10233F]">Tindakan Status</h2>
 
                     @if (in_array($reservasi->status_reservasi, ['menunggu_pembayaran', 'menunggu_verifikasi'], true))
                         <form method="POST" action="{{ route('admin.reservasi.tandai', $reservasi) }}">
@@ -311,14 +311,14 @@
                         </div>
                     @endif
 
-                    <hr class="border-[#DCE7E1]">
+                    <hr class="border-[#DCE5F0]">
 
                     <form method="POST" action="{{ route('admin.reservasi.tandai', $reservasi) }}" data-confirm="Yakin ingin membatalkan reservasi ini?" class="space-y-3">
                         @csrf
                         <input type="hidden" name="status_baru" value="dibatalkan">
                         <div>
                             <label for="alasan_batal" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Batalkan Reservasi</label>
-                            <input id="alasan_batal" name="alasan" type="text" required placeholder="Alasan pembatalan wajib diisi..." class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                            <input id="alasan_batal" name="alasan" type="text" required placeholder="Alasan pembatalan wajib diisi..." class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                         </div>
                         <x-btn-danger class="w-full" loadingText="Membatalkan...">
                             Batalkan Reservasi
@@ -327,13 +327,13 @@
                 </div>
 
                 <!-- Form Ubah Jadwal -->
-                <div class="rounded-2xl border border-[#DCE7E1] bg-white p-5 space-y-4">
-                    <h2 class="text-base font-bold text-[#0B241E]">Ubah Jadwal Reservasi</h2>
+                <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5 space-y-4">
+                    <h2 class="text-base font-bold text-[#10233F]">Ubah Jadwal Reservasi</h2>
                     <form method="POST" action="{{ route('admin.reservasi.jadwal', $reservasi) }}" class="space-y-3">
                         @csrf
                         <div>
                             <label for="ubah_lapangan" class="block text-xs font-semibold text-slate-500">Lapangan</label>
-                            <select id="ubah_lapangan" name="id_lapangan" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                            <select id="ubah_lapangan" name="id_lapangan" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                                 @foreach ($daftarLapangan as $lap)
                                     <option value="{{ $lap->id_lapangan }}" @selected(old('id_lapangan', $reservasi->id_lapangan) == $lap->id_lapangan)>{{ $lap->nama_lapangan }}</option>
                                 @endforeach
@@ -342,11 +342,11 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="ubah_tanggal" class="block text-xs font-semibold text-slate-500">Tanggal Baru</label>
-                                <input id="ubah_tanggal" name="tanggal_main" type="date" min="{{ now()->toDateString() }}" value="{{ old('tanggal_main', $reservasi->tanggal_main->toDateString()) }}" required class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                                <input id="ubah_tanggal" name="tanggal_main" type="date" min="{{ now()->toDateString() }}" value="{{ old('tanggal_main', $reservasi->tanggal_main->toDateString()) }}" required class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                             </div>
                             <div>
                                 <label for="ubah_jam" class="block text-xs font-semibold text-slate-500">Jam Mulai Baru</label>
-                                <select id="ubah_jam" name="jam_mulai" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                                <select id="ubah_jam" name="jam_mulai" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                                     @for ($jam = 8; $jam <= 22; $jam++)
                                         @php $jamStr = sprintf('%02d:00', $jam); @endphp
                                         <option value="{{ $jamStr }}" @selected(old('jam_mulai', \App\Support\Format::jam($reservasi->jam_mulai)) === $jamStr)>{{ $jamStr }}</option>
@@ -356,11 +356,11 @@
                         </div>
                         <div>
                             <label for="ubah_lama" class="block text-xs font-semibold text-slate-500">Lama Sewa (Jam)</label>
-                            <input id="ubah_lama" name="lama_sewa" type="number" min="1" max="15" value="{{ old('lama_sewa', $reservasi->lama_sewa) }}" required class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                            <input id="ubah_lama" name="lama_sewa" type="number" min="1" max="15" value="{{ old('lama_sewa', $reservasi->lama_sewa) }}" required class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                         </div>
                         <div>
                             <label for="ubah_alasan" class="block text-xs font-semibold text-slate-500">Alasan Perubahan Jadwal</label>
-                            <input id="ubah_alasan" name="alasan" type="text" required placeholder="Contoh: Permintaan pelanggan via WA" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                            <input id="ubah_alasan" name="alasan" type="text" required placeholder="Contoh: Permintaan pelanggan via WA" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                         </div>
                         <x-btn-primary class="w-full" loadingText="Memeriksa bentrok & menyimpan...">
                             Simpan Jadwal Baru
@@ -368,7 +368,7 @@
                     </form>
                 </div>
             @else
-                <div class="rounded-2xl border border-[#DCE7E1] bg-white p-5 text-sm text-slate-600">
+                <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5 text-sm text-slate-600">
                     Reservasi ini sudah berstatus <strong>{{ $reservasi->labelStatus() }}</strong> sehingga tidak ada tindakan lanjutan.
                 </div>
             @endif

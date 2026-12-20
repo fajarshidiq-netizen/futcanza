@@ -24,33 +24,33 @@
 
 <div class="mx-auto max-w-5xl px-4 sm:px-6 py-8">
     <div class="mb-4 flex items-center justify-between gap-2">
-        <a href="{{ route('pelanggan.reservasi.index') }}" class="text-sm font-medium text-emerald-700 hover:underline">&larr; Kembali ke Daftar Reservasi</a>
+        <a href="{{ route('pelanggan.reservasi.index') }}" class="text-sm font-medium text-blue-700 hover:underline">&larr; Kembali ke Daftar Reservasi</a>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-12">
         <!-- Informasi Utama -->
         <div class="lg:col-span-7 space-y-6">
-            <div class="rounded-2xl border border-[#DCE7E1] bg-white p-6 space-y-5">
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6 space-y-5">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Kode Reservasi</div>
-                        <h1 class="font-mono text-2xl font-extrabold text-[#0B241E]">{{ $reservasi->kode_reservasi }}</h1>
+                        <h1 class="font-mono text-2xl font-extrabold text-[#10233F]">{{ $reservasi->kode_reservasi }}</h1>
                     </div>
                     <x-status-badge :status="$reservasi->status_reservasi" ukuran="md" />
                 </div>
 
-                <div class="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#F7FAF8] p-4 text-sm">
+                <div class="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#F7FAFD] p-4 text-sm">
                     <div>
                         <div class="text-xs text-slate-500">Lapangan</div>
-                        <div class="font-bold text-[#0B241E]">{{ $reservasi->lapangan->nama_lapangan }}</div>
+                        <div class="font-bold text-[#10233F]">{{ $reservasi->lapangan->nama_lapangan }}</div>
                     </div>
                     <div>
                         <div class="text-xs text-slate-500">Tanggal Main</div>
-                        <div class="font-bold text-[#0B241E]">{{ \App\Support\Format::tanggalHari($reservasi->tanggal_main) }}</div>
+                        <div class="font-bold text-[#10233F]">{{ \App\Support\Format::tanggalHari($reservasi->tanggal_main) }}</div>
                     </div>
                     <div>
                         <div class="text-xs text-slate-500">Jam Bermain</div>
-                        <div class="font-bold text-[#0B241E]">
+                        <div class="font-bold text-[#10233F]">
                             {{ \App\Support\Format::jam($reservasi->jam_mulai) }} – {{ \App\Support\Format::jam($reservasi->jam_selesai) }} WIB
                             ({{ $reservasi->lama_sewa }} jam)
                         </div>
@@ -62,17 +62,17 @@
                 </div>
 
                 <div>
-                    <h2 class="mb-3 font-display text-xl font-bold text-[#0B241E]">Rincian tarif per jam</h2>
-                    <div class="overflow-hidden rounded-xl border border-[#DCE7E1]">
+                    <h2 class="mb-3 font-display text-xl font-bold text-[#10233F]">Rincian tarif per jam</h2>
+                    <div class="overflow-hidden rounded-xl border border-[#DCE5F0]">
                         <table class="w-full text-sm">
-                            <thead class="bg-[#F7FAF8] text-left text-xs uppercase text-slate-500">
+                            <thead class="bg-[#F7FAFD] text-left text-xs uppercase text-slate-500">
                                 <tr>
                                     <th class="px-4 py-2.5">Jam Mulai</th>
                                     <th class="px-4 py-2.5">Kategori</th>
                                     <th class="px-4 py-2.5 text-right">Tarif</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-[#E9F0EC]">
+                            <tbody class="divide-y divide-[#E9F0F8]">
                                 @foreach ($reservasi->rincian as $item)
                                     <tr>
                                         <td class="px-4 py-2.5 font-medium text-slate-800">{{ \App\Support\Format::jam($item->jam_mulai) }}</td>
@@ -87,9 +87,9 @@
             </div>
 
             <!-- Pengajuan Pembatalan / Perubahan Jadwal (FTC-006) -->
-            <div class="rounded-2xl border border-[#DCE7E1] bg-white p-6 space-y-4">
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6 space-y-4">
                 <div>
-                    <h2 class="font-display text-xl font-bold text-[#0B241E]">Pembatalan &amp; perubahan jadwal</h2>
+                    <h2 class="font-display text-xl font-bold text-[#10233F]">Pembatalan &amp; perubahan jadwal</h2>
                     <p class="mt-1 text-xs text-slate-500">
                         Pengajuan hanya dapat dilakukan minimal <strong>{{ $batasAjukanJam }} jam</strong> sebelum jadwal main. Pengajuan akan diproses admin.
                     </p>
@@ -98,9 +98,9 @@
                 @if ($reservasi->pengajuanPerubahan->isNotEmpty())
                     <div class="space-y-3">
                         @foreach ($reservasi->pengajuanPerubahan as $pengajuan)
-                            <div class="rounded-xl border border-[#DCE7E1] bg-[#F7FAF8] p-3 text-sm">
+                            <div class="rounded-xl border border-[#DCE5F0] bg-[#F7FAFD] p-3 text-sm">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div class="font-semibold text-[#0B241E]">
+                                    <div class="font-semibold text-[#10233F]">
                                         {{ $pengajuan->jenis === 'pembatalan' ? 'Pengajuan Pembatalan' : 'Pengajuan Perubahan Jadwal' }}
                                     </div>
                                     <x-status-badge :status="$pengajuan->status" />
@@ -127,13 +127,13 @@
                     <form
                         method="POST"
                         action="{{ route('pelanggan.reservasi.pengajuan', $reservasi) }}"
-                        class="space-y-3 rounded-xl border border-[#CDE7DC] bg-[#F3FAF6] p-4"
+                        class="space-y-3 rounded-xl border border-[#CFE0F5] bg-[#F3F8FE] p-4"
                         x-data="{ jenis: '{{ in_array(old('jenis', 'pembatalan'), ['pembatalan', 'perubahan_jadwal'], true) ? old('jenis', 'pembatalan') : 'pembatalan' }}' }"
                     >
                         @csrf
                         <div>
                             <label for="jenis" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Jenis Pengajuan</label>
-                            <select id="jenis" name="jenis" x-model="jenis" required class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                            <select id="jenis" name="jenis" x-model="jenis" required class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                                 <option value="pembatalan">Pembatalan Reservasi</option>
                                 <option value="perubahan_jadwal">Perubahan Jadwal</option>
                             </select>
@@ -142,18 +142,18 @@
                         <div x-show="jenis === 'perubahan_jadwal'" x-cloak class="grid gap-3 sm:grid-cols-2">
                             <div>
                                 <label for="tanggal_baru" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Tanggal Baru</label>
-                                <input id="tanggal_baru" name="tanggal_baru" type="date" min="{{ now()->toDateString() }}" value="{{ old('tanggal_baru') }}" class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                                <input id="tanggal_baru" name="tanggal_baru" type="date" min="{{ now()->toDateString() }}" value="{{ old('tanggal_baru') }}" class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                             </div>
                             <div>
                                 <label for="jam_mulai_baru" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Jam Mulai Baru</label>
-                                <input id="jam_mulai_baru" name="jam_mulai_baru" type="time" value="{{ old('jam_mulai_baru') }}" class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                                <input id="jam_mulai_baru" name="jam_mulai_baru" type="time" value="{{ old('jam_mulai_baru') }}" class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                             </div>
                             <p class="sm:col-span-2 text-xs text-slate-500">Durasi sewa tetap {{ $reservasi->lama_sewa }} jam. Sistem akan memeriksa jam operasional dan bentrok jadwal.</p>
                         </div>
 
                         <div>
                             <label for="alasan" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Alasan</label>
-                            <textarea id="alasan" name="alasan" rows="3" required placeholder="Jelaskan alasan pembatalan/perubahan..." class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">{{ old('alasan') }}</textarea>
+                            <textarea id="alasan" name="alasan" rows="3" required placeholder="Jelaskan alasan pembatalan/perubahan..." class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">{{ old('alasan') }}</textarea>
                         </div>
 
                         <x-btn-primary loadingText="Mengirim pengajuan...">Kirim Pengajuan</x-btn-primary>
@@ -166,11 +166,11 @@
             </div>
 
             <!-- Riwayat Status -->
-            <div class="rounded-2xl border border-[#DCE7E1] bg-white p-6">
-                <h2 class="mb-4 font-display text-xl font-bold text-[#0B241E]">Riwayat status reservasi</h2>
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6">
+                <h2 class="mb-4 font-display text-xl font-bold text-[#10233F]">Riwayat status reservasi</h2>
                 <ol class="space-y-4">
                     @foreach ($reservasi->riwayatTransaksi as $riwayat)
-                        <li class="flex items-start gap-3 border-l-2 border-emerald-500 pl-4">
+                        <li class="flex items-start gap-3 border-l-2 border-blue-500 pl-4">
                             <div class="flex-1">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <x-status-badge :status="$riwayat->status_sesudah" />
@@ -191,19 +191,19 @@
 
         <!-- Informasi Pembayaran QRIS -->
         <div class="lg:col-span-5 space-y-6">
-            <div class="rounded-2xl border border-[#DCE7E1] bg-white p-6 space-y-5">
-                <h2 class="font-display text-xl font-bold text-[#0B241E]">Informasi pembayaran</h2>
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6 space-y-5">
+                <h2 class="font-display text-xl font-bold text-[#10233F]">Informasi pembayaran</h2>
 
-                <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-sm">
+                <div class="rounded-xl bg-blue-50 border border-blue-200 p-4 space-y-2 text-sm">
                     <div class="flex justify-between text-slate-700">
                         <span>Total Biaya</span>
-                        <span class="font-bold text-[#0B241E]">{{ \App\Support\Format::rupiah($reservasi->total_biaya) }}</span>
+                        <span class="font-bold text-[#10233F]">{{ \App\Support\Format::rupiah($reservasi->total_biaya) }}</span>
                     </div>
                     <div class="flex justify-between text-slate-700">
                         <span>Opsi Pembayaran</span>
-                        <span class="font-semibold text-[#0B241E]">{{ $opsiPembayaran === 'lunas' ? 'Lunas' : 'DP (' . \App\Support\Format::rupiah($reservasi->nominal_dp) . ')' }}</span>
+                        <span class="font-semibold text-[#10233F]">{{ $opsiPembayaran === 'lunas' ? 'Lunas' : 'DP (' . \App\Support\Format::rupiah($reservasi->nominal_dp) . ')' }}</span>
                     </div>
-                    <div class="flex justify-between text-emerald-900 text-base font-extrabold pt-2 border-t border-emerald-200">
+                    <div class="flex justify-between text-blue-900 text-base font-extrabold pt-2 border-t border-blue-200">
                         <span>Sudah Dibayar</span>
                         <span>{{ \App\Support\Format::rupiah($totalDibayar) }}</span>
                     </div>
@@ -224,7 +224,7 @@
                                 </div>
                             </div>
                             <a href="{{ route('pelanggan.pembayaran.qris', $pembayaranMenunggu) }}"
-                               class="inline-flex w-full items-center justify-center rounded-lg bg-[#0B241E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#123A30]">
+                               class="inline-flex w-full items-center justify-center rounded-lg bg-[#10233F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1B3558]">
                                 Lanjutkan Pembayaran QRIS
                             </a>
                         </div>
@@ -255,12 +255,12 @@
                     </div>
                 @elseif ($reservasi->status_reservasi === 'dikonfirmasi' || $reservasi->status_reservasi === 'selesai')
                     @if ($sisaTagihan > 0)
-                        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800">
+                        <div class="rounded-xl border border-blue-200 bg-blue-50 p-3.5 text-sm text-blue-800">
                             Pembayaran <strong>{{ $opsiPembayaran === 'lunas' ? 'lunas' : 'DP' }}</strong> berhasil. Sisa tagihan
                             <strong>{{ \App\Support\Format::rupiah($sisaTagihan) }}</strong> dilunasi tunai di lokasi saat bermain.
                         </div>
                     @else
-                        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800">
+                        <div class="rounded-xl border border-blue-200 bg-blue-50 p-3.5 text-sm text-blue-800">
                             Reservasi ini sudah lunas. Tunjukkan kode reservasi saat datang ke Telaga Futsal.
                         </div>
                     @endif
@@ -271,9 +271,9 @@
                         <h3 class="mb-2 text-xs font-semibold text-slate-500">Riwayat pembayaran</h3>
                         <div class="space-y-2">
                             @foreach ($reservasi->pembayaran as $pembayaran)
-                                <div class="rounded-xl border border-[#DCE7E1] bg-white p-3 text-xs">
+                                <div class="rounded-xl border border-[#DCE5F0] bg-white p-3 text-xs">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="font-semibold text-[#0B241E]">{{ $labelJenis[$pembayaran->jenis] ?? strtoupper($pembayaran->jenis) }} &middot; {{ $labelMetode[$pembayaran->metode] ?? ucfirst($pembayaran->metode) }}</span>
+                                        <span class="font-semibold text-[#10233F]">{{ $labelJenis[$pembayaran->jenis] ?? strtoupper($pembayaran->jenis) }} &middot; {{ $labelMetode[$pembayaran->metode] ?? ucfirst($pembayaran->metode) }}</span>
                                         <x-status-badge :status="$pembayaran->status_verifikasi" />
                                     </div>
                                     <div class="mt-1 flex items-center justify-between gap-2">

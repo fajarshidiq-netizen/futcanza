@@ -6,7 +6,7 @@
 @section('content')
 <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <a href="{{ route('admin.lapangan.index') }}" class="text-sm font-medium text-emerald-700 hover:underline">&larr; Kembali ke Daftar Lapangan</a>
+        <a href="{{ route('admin.lapangan.index') }}" class="text-sm font-medium text-blue-700 hover:underline">&larr; Kembali ke Daftar Lapangan</a>
         <a href="{{ route('lapangan.jadwal', ['lapangan' => $lapangan, 'tanggal' => now()->toDateString()]) }}" target="_blank" class="text-sm font-semibold text-slate-600 hover:underline">Lihat jadwal publik</a>
     </div>
 
@@ -17,8 +17,8 @@
 
     <div class="grid gap-6 lg:grid-cols-12 items-start">
         <!-- Form Tambah Tarif -->
-        <div class="lg:col-span-4 rounded-2xl border border-[#DCE7E1] bg-white p-5">
-            <h2 class="text-base font-bold text-[#0B241E] mb-1">Tambah Tarif</h2>
+        <div class="lg:col-span-4 rounded-2xl border border-[#DCE5F0] bg-white p-5">
+            <h2 class="text-base font-bold text-[#10233F] mb-1">Tambah Tarif</h2>
             <p class="text-xs text-slate-500 mb-4">Contoh: jam biasa 08:00–17:00, jam sibuk 17:00–23:00.</p>
 
             <form method="POST" action="{{ route('admin.tarif.store', $lapangan) }}" class="space-y-4">
@@ -26,7 +26,7 @@
 
                 <div>
                     <label for="kategori_jam" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Kategori Jam</label>
-                    <select id="kategori_jam" name="kategori_jam" required class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                    <select id="kategori_jam" name="kategori_jam" required class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                         <option value="biasa" @selected(old('kategori_jam') === 'biasa')>Jam Biasa</option>
                         <option value="sibuk" @selected(old('kategori_jam') === 'sibuk')>Jam Sibuk</option>
                     </select>
@@ -35,17 +35,17 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label for="jam_mulai" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Jam Mulai</label>
-                        <input id="jam_mulai" name="jam_mulai" type="time" value="{{ old('jam_mulai', '08:00') }}" required class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                        <input id="jam_mulai" name="jam_mulai" type="time" value="{{ old('jam_mulai', '08:00') }}" required class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                     </div>
                     <div>
                         <label for="jam_selesai" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Jam Selesai</label>
-                        <input id="jam_selesai" name="jam_selesai" type="time" value="{{ old('jam_selesai', '17:00') }}" required class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                        <input id="jam_selesai" name="jam_selesai" type="time" value="{{ old('jam_selesai', '17:00') }}" required class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                     </div>
                 </div>
 
                 <div>
                     <label for="tarif_per_jam" class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Tarif per Jam (Rp)</label>
-                    <input id="tarif_per_jam" name="tarif_per_jam" type="number" min="0" step="500" value="{{ old('tarif_per_jam', 100000) }}" required class="mt-1.5 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+                    <input id="tarif_per_jam" name="tarif_per_jam" type="number" min="0" step="500" value="{{ old('tarif_per_jam', 100000) }}" required class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                 </div>
 
                 <x-btn-primary class="w-full" loadingText="Menyimpan...">Tambah Tarif</x-btn-primary>
@@ -55,13 +55,13 @@
         <!-- Daftar Tarif -->
         <div class="lg:col-span-8 space-y-4">
             @forelse ($daftarTarif as $tarif)
-                <div class="rounded-2xl border border-[#DCE7E1] bg-white p-4">
+                <div class="rounded-2xl border border-[#DCE5F0] bg-white p-4">
                     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide {{ $tarif->kategori_jam === 'sibuk' ? 'bg-orange-100 text-orange-800' : 'bg-emerald-100 text-emerald-800' }}">
+                            <span class="rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide {{ $tarif->kategori_jam === 'sibuk' ? 'bg-orange-100 text-orange-800' : 'bg-blue-100 text-blue-800' }}">
                                 Jam {{ ucfirst($tarif->kategori_jam) }}
                             </span>
-                            <span class="text-sm font-semibold text-[#0B241E]">{{ \App\Support\Format::jam($tarif->jam_mulai) }}–{{ \App\Support\Format::jam($tarif->jam_selesai) }}</span>
+                            <span class="text-sm font-semibold text-[#10233F]">{{ \App\Support\Format::jam($tarif->jam_mulai) }}–{{ \App\Support\Format::jam($tarif->jam_selesai) }}</span>
                             <span class="text-sm text-slate-500">&middot; {{ \App\Support\Format::rupiah($tarif->tarif_per_jam) }}/jam</span>
                         </div>
                     </div>
@@ -72,22 +72,22 @@
                             @method('PUT')
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-500">Kategori</label>
-                                <select name="kategori_jam" class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-2 py-1.5 text-sm">
+                                <select name="kategori_jam" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-2 py-1.5 text-sm">
                                     <option value="biasa" @selected($tarif->kategori_jam === 'biasa')>Biasa</option>
                                     <option value="sibuk" @selected($tarif->kategori_jam === 'sibuk')>Sibuk</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-500">Mulai</label>
-                                <input type="time" name="jam_mulai" value="{{ \App\Support\Format::jam($tarif->jam_mulai) }}" required class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-2 py-1.5 text-sm">
+                                <input type="time" name="jam_mulai" value="{{ \App\Support\Format::jam($tarif->jam_mulai) }}" required class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-2 py-1.5 text-sm">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-500">Selesai</label>
-                                <input type="time" name="jam_selesai" value="{{ \App\Support\Format::jam($tarif->jam_selesai) }}" required class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-2 py-1.5 text-sm">
+                                <input type="time" name="jam_selesai" value="{{ \App\Support\Format::jam($tarif->jam_selesai) }}" required class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-2 py-1.5 text-sm">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-500">Tarif (Rp)</label>
-                                <input type="number" name="tarif_per_jam" min="0" step="500" value="{{ (int) $tarif->tarif_per_jam }}" required class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-2 py-1.5 text-sm">
+                                <input type="number" name="tarif_per_jam" min="0" step="500" value="{{ (int) $tarif->tarif_per_jam }}" required class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-2 py-1.5 text-sm">
                             </div>
                             <div class="sm:col-span-4">
                                 <x-btn-primary class="w-full sm:w-auto" loadingText="Menyimpan...">Simpan Perubahan</x-btn-primary>
@@ -102,7 +102,7 @@
                     </div>
                 </div>
             @empty
-                <div class="rounded-2xl border border-dashed border-[#C9D8D1] bg-white p-10 text-center text-sm text-slate-500">
+                <div class="rounded-2xl border border-dashed border-[#C9D6E5] bg-white p-10 text-center text-sm text-slate-500">
                     Belum ada tarif untuk lapangan ini. Tambahkan tarif agar pelanggan dapat memesan.
                 </div>
             @endforelse

@@ -20,58 +20,58 @@
         'filter' => $periode,
     ])
 
-    <section class="relative overflow-hidden rounded-3xl bg-[#0B241E] px-6 py-7 text-white shadow-sm sm:px-8">
-        <svg class="pointer-events-none absolute -right-10 -top-16 h-[320px] w-[320px] text-emerald-300/10" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+    <section class="relative overflow-hidden rounded-3xl bg-[#10233F] px-6 py-7 text-white shadow-sm sm:px-8">
+        <svg class="pointer-events-none absolute -right-10 -top-16 h-[320px] w-[320px] text-blue-300/10" viewBox="0 0 320 320" fill="none" aria-hidden="true">
             <circle cx="160" cy="160" r="150" stroke="currentColor" stroke-width="3"/>
             <circle cx="160" cy="160" r="72" stroke="currentColor" stroke-width="3"/>
             <line x1="160" y1="10" x2="160" y2="310" stroke="currentColor" stroke-width="3"/>
         </svg>
         <div class="relative">
-            <p class="text-sm font-medium text-emerald-200/80">
+            <p class="text-sm font-medium text-blue-200/80">
                 Pendapatan disetujui, {{ \App\Support\Format::tanggal($periode['mulai']) }} s.d. {{ \App\Support\Format::tanggal($periode['selesai']) }}
             </p>
             <div class="mt-3 font-display text-5xl font-bold leading-none tabular-nums sm:text-6xl">{{ \App\Support\Format::rupiah($laporan['total']) }}</div>
-            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-emerald-50/75">
+            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-blue-50/75">
                 <span>{{ \App\Support\Format::angka($laporan['jumlah_transaksi']) }} transaksi disetujui</span>
                 <span>Rata-rata {{ \App\Support\Format::rupiah($laporan['rata_rata']) }} per transaksi</span>
                 <span>Hari ini {{ \App\Support\Format::rupiah($hariIni['total']) }}</span>
                 <span>Bulan ini {{ \App\Support\Format::rupiah($bulanIni['total']) }}</span>
             </div>
-            <p class="mt-4 max-w-2xl text-xs leading-relaxed text-emerald-100/55">
+            <p class="mt-4 max-w-2xl text-xs leading-relaxed text-blue-100/55">
                 Pendapatan dihitung dari pembayaran berstatus disetujui, memakai waktu verifikasi atau waktu bayar bila belum tercatat.
             </p>
         </div>
     </section>
 
     <div class="grid gap-3 sm:grid-cols-3">
-        <div class="rounded-2xl border border-[#DCE7E1] bg-white px-4 py-4">
+        <div class="rounded-2xl border border-[#DCE5F0] bg-white px-4 py-4">
             <div class="text-xs font-medium text-slate-500">Pembayaran QRIS</div>
-            <div class="mt-1.5 font-display text-3xl font-bold leading-none text-[#0B241E] tabular-nums">{{ \App\Support\Format::rupiah($laporan['per_metode']['qris'] ?? 0) }}</div>
+            <div class="mt-1.5 font-display text-3xl font-bold leading-none text-[#10233F] tabular-nums">{{ \App\Support\Format::rupiah($laporan['per_metode']['qris'] ?? 0) }}</div>
             <div class="mt-2 text-[11px] text-slate-500">Otomatis dari Midtrans</div>
         </div>
-        <div class="rounded-2xl border border-[#DCE7E1] bg-white px-4 py-4">
+        <div class="rounded-2xl border border-[#DCE5F0] bg-white px-4 py-4">
             <div class="text-xs font-medium text-slate-500">Pembayaran tunai</div>
-            <div class="mt-1.5 font-display text-3xl font-bold leading-none text-[#0B241E] tabular-nums">{{ \App\Support\Format::rupiah($laporan['per_metode']['tunai'] ?? 0) }}</div>
+            <div class="mt-1.5 font-display text-3xl font-bold leading-none text-[#10233F] tabular-nums">{{ \App\Support\Format::rupiah($laporan['per_metode']['tunai'] ?? 0) }}</div>
             <div class="mt-2 text-[11px] text-slate-500">Dicatat langsung oleh admin</div>
         </div>
-        <div class="rounded-2xl border border-[#DCE7E1] bg-white px-4 py-4">
+        <div class="rounded-2xl border border-[#DCE5F0] bg-white px-4 py-4">
             <div class="text-xs font-medium text-slate-500">Pembayaran transfer</div>
-            <div class="mt-1.5 font-display text-3xl font-bold leading-none text-[#0B241E] tabular-nums">{{ \App\Support\Format::rupiah($laporan['per_metode']['transfer'] ?? 0) }}</div>
+            <div class="mt-1.5 font-display text-3xl font-bold leading-none text-[#10233F] tabular-nums">{{ \App\Support\Format::rupiah($laporan['per_metode']['transfer'] ?? 0) }}</div>
             <div class="mt-2 text-[11px] text-slate-500">Data lama yang sudah disetujui</div>
         </div>
     </div>
 
     <div class="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
-        <section class="rounded-3xl border border-[#DCE7E1] bg-white p-5 sm:p-6">
-            <h2 class="font-display text-2xl font-bold text-[#0B241E]">Pendapatan harian</h2>
+        <section class="rounded-3xl border border-[#DCE5F0] bg-white p-5 sm:p-6">
+            <h2 class="font-display text-2xl font-bold text-[#10233F]">Pendapatan harian</h2>
             <p class="mt-0.5 text-xs text-slate-500">Total pembayaran disetujui per tanggal dalam periode terpilih.</p>
             <div class="mt-4 h-72">
                 <canvas id="grafikPendapatanHarian" role="img" aria-label="Grafik pendapatan harian pada periode terpilih"></canvas>
             </div>
         </section>
 
-        <section class="rounded-3xl border border-[#DCE7E1] bg-white p-5 sm:p-6">
-            <h2 class="font-display text-2xl font-bold text-[#0B241E]">Pendapatan bulanan</h2>
+        <section class="rounded-3xl border border-[#DCE5F0] bg-white p-5 sm:p-6">
+            <h2 class="font-display text-2xl font-bold text-[#10233F]">Pendapatan bulanan</h2>
             <p class="mt-0.5 text-xs text-slate-500">Rekap per bulan untuk melihat ritme pemasukan.</p>
             <div class="mt-4 h-72">
                 <canvas id="grafikPendapatanBulanan" role="img" aria-label="Grafik pendapatan bulanan pada periode terpilih"></canvas>
@@ -80,26 +80,26 @@
     </div>
 
     <div class="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
-        <section class="overflow-hidden rounded-3xl border border-[#DCE7E1] bg-white">
-            <div class="border-b border-[#E3ECE7] px-5 py-4 sm:px-6">
-                <h2 class="font-display text-2xl font-bold text-[#0B241E]">Rincian harian</h2>
+        <section class="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white">
+            <div class="border-b border-[#E4ECF5] px-5 py-4 sm:px-6">
+                <h2 class="font-display text-2xl font-bold text-[#10233F]">Rincian harian</h2>
                 <p class="text-xs text-slate-500">Tanggal tanpa pembayaran disetujui tetap ditampilkan dengan nilai nol.</p>
             </div>
             <div class="max-h-[420px] overflow-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="sticky top-0 border-b border-[#E3ECE7] bg-[#F7FAF8] text-xs text-slate-500">
+                    <thead class="sticky top-0 border-b border-[#E4ECF5] bg-[#F7FAFD] text-xs text-slate-500">
                         <tr>
                             <th class="px-5 py-3 font-semibold sm:px-6">Tanggal</th>
                             <th class="px-5 py-3 text-right font-semibold sm:px-6">Transaksi</th>
                             <th class="px-5 py-3 text-right font-semibold sm:px-6">Pendapatan</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-[#E9F0EC]">
+                    <tbody class="divide-y divide-[#E9F0F8]">
                         @foreach ($laporan['harian'] as $baris)
-                            <tr class="hover:bg-[#F8FBF9]">
+                            <tr class="hover:bg-[#F8FBFE]">
                                 <td class="px-5 py-2.5 text-slate-700 sm:px-6">{{ $baris['label'] }}</td>
                                 <td class="px-5 py-2.5 text-right tabular-nums text-slate-600 sm:px-6">{{ \App\Support\Format::angka($baris['jumlah_transaksi']) }}</td>
-                                <td class="px-5 py-2.5 text-right font-semibold tabular-nums text-[#0B241E] sm:px-6">{{ \App\Support\Format::rupiah($baris['total']) }}</td>
+                                <td class="px-5 py-2.5 text-right font-semibold tabular-nums text-[#10233F] sm:px-6">{{ \App\Support\Format::rupiah($baris['total']) }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -107,24 +107,24 @@
             </div>
         </section>
 
-        <section class="overflow-hidden rounded-3xl border border-[#DCE7E1] bg-white">
-            <div class="border-b border-[#E3ECE7] px-5 py-4 sm:px-6">
-                <h2 class="font-display text-2xl font-bold text-[#0B241E]">Rincian bulanan</h2>
+        <section class="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white">
+            <div class="border-b border-[#E4ECF5] px-5 py-4 sm:px-6">
+                <h2 class="font-display text-2xl font-bold text-[#10233F]">Rincian bulanan</h2>
                 <p class="text-xs text-slate-500">Total per bulan kalender.</p>
             </div>
             <div class="max-h-[420px] overflow-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="sticky top-0 border-b border-[#E3ECE7] bg-[#F7FAF8] text-xs text-slate-500">
+                    <thead class="sticky top-0 border-b border-[#E4ECF5] bg-[#F7FAFD] text-xs text-slate-500">
                         <tr>
                             <th class="px-5 py-3 font-semibold sm:px-6">Bulan</th>
                             <th class="px-5 py-3 text-right font-semibold sm:px-6">Pendapatan</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-[#E9F0EC]">
+                    <tbody class="divide-y divide-[#E9F0F8]">
                         @foreach ($laporan['bulanan'] as $baris)
-                            <tr class="hover:bg-[#F8FBF9]">
+                            <tr class="hover:bg-[#F8FBFE]">
                                 <td class="px-5 py-2.5 text-slate-700 sm:px-6">{{ $baris['label'] }}</td>
-                                <td class="px-5 py-2.5 text-right font-semibold tabular-nums text-[#0B241E] sm:px-6">{{ \App\Support\Format::rupiah($baris['total']) }}</td>
+                                <td class="px-5 py-2.5 text-right font-semibold tabular-nums text-[#10233F] sm:px-6">{{ \App\Support\Format::rupiah($baris['total']) }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -142,10 +142,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof Chart === 'undefined') return;
 
     Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
-    Chart.defaults.color = '#5B6E66';
+    Chart.defaults.color = '#64748B';
 
     const rupiah = (nilai) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(nilai);
-    const grid = { color: '#E6EFEA' };
+    const grid = { color: '#E6EDF6' };
     const labelHarian = @json($labelHarian);
     const nilaiHarian = @json($nilaiHarian);
     const labelBulanan = @json($labelBulanan);
@@ -160,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 datasets: [{
                     label: 'Pendapatan',
                     data: nilaiHarian,
-                    backgroundColor: '#0E7A5F',
-                    hoverBackgroundColor: '#0B614C',
+                    backgroundColor: '#2563EB',
+                    hoverBackgroundColor: '#1D4ED8',
                     borderRadius: 6,
                     maxBarThickness: 34,
                 }],
@@ -189,8 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 datasets: [{
                     label: 'Pendapatan',
                     data: nilaiBulanan,
-                    backgroundColor: '#7BBFA5',
-                    hoverBackgroundColor: '#0E7A5F',
+                    backgroundColor: '#93C5FD',
+                    hoverBackgroundColor: '#2563EB',
                     borderRadius: 6,
                     maxBarThickness: 44,
                 }],

@@ -10,9 +10,9 @@
             <div class="text-xs font-semibold uppercase tracking-wide text-orange-700">Menunggu Diproses</div>
             <div class="mt-2 text-3xl font-extrabold text-orange-900">{{ $ringkasan['menunggu'] }}</div>
         </a>
-        <a href="{{ route('admin.pengajuan.index', ['status' => 'disetujui']) }}" class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 hover:bg-emerald-100">
-            <div class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Disetujui</div>
-            <div class="mt-2 text-3xl font-extrabold text-emerald-900">{{ $ringkasan['disetujui'] }}</div>
+        <a href="{{ route('admin.pengajuan.index', ['status' => 'disetujui']) }}" class="rounded-2xl border border-blue-200 bg-blue-50 p-5 hover:bg-blue-100">
+            <div class="text-xs font-semibold uppercase tracking-wide text-blue-700">Disetujui</div>
+            <div class="mt-2 text-3xl font-extrabold text-blue-900">{{ $ringkasan['disetujui'] }}</div>
         </a>
         <a href="{{ route('admin.pengajuan.index', ['status' => 'ditolak']) }}" class="rounded-2xl border border-rose-200 bg-rose-50 p-5 hover:bg-rose-100">
             <div class="text-xs font-semibold uppercase tracking-wide text-rose-700">Ditolak</div>
@@ -20,10 +20,10 @@
         </a>
     </div>
 
-    <form method="GET" action="{{ route('admin.pengajuan.index') }}" class="rounded-2xl border border-[#DCE7E1] bg-white p-4 flex flex-wrap gap-3 items-end">
+    <form method="GET" action="{{ route('admin.pengajuan.index') }}" class="rounded-2xl border border-[#DCE5F0] bg-white p-4 flex flex-wrap gap-3 items-end">
         <div>
             <label for="status" class="block text-xs font-semibold text-slate-500">Status</label>
-            <select id="status" name="status" class="mt-1 rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+            <select id="status" name="status" class="mt-1 rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                 <option value="" @selected($status === '')>Semua Status</option>
                 <option value="menunggu" @selected($status === 'menunggu')>Menunggu</option>
                 <option value="disetujui" @selected($status === 'disetujui')>Disetujui</option>
@@ -32,7 +32,7 @@
         </div>
         <div>
             <label for="jenis" class="block text-xs font-semibold text-slate-500">Jenis Pengajuan</label>
-            <select id="jenis" name="jenis" class="mt-1 rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+            <select id="jenis" name="jenis" class="mt-1 rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                 <option value="" @selected($jenis === '')>Semua Jenis</option>
                 <option value="pembatalan" @selected($jenis === 'pembatalan')>Pembatalan</option>
                 <option value="perubahan_jadwal" @selected($jenis === 'perubahan_jadwal')>Perubahan Jadwal</option>
@@ -44,13 +44,13 @@
 
     <div class="grid gap-4 xl:grid-cols-2">
         @forelse ($daftarPengajuan as $item)
-            <div class="rounded-2xl border border-[#DCE7E1] bg-white p-5 space-y-3">
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5 space-y-3">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                        <a href="{{ route('admin.reservasi.show', $item->reservasi) }}" class="font-mono text-sm font-bold text-emerald-700 hover:underline">
+                        <a href="{{ route('admin.reservasi.show', $item->reservasi) }}" class="font-mono text-sm font-bold text-blue-700 hover:underline">
                             {{ $item->reservasi?->kode_reservasi ?? '-' }}
                         </a>
-                        <div class="text-sm font-semibold text-[#0B241E]">{{ $item->reservasi?->pelanggan?->nama_pelanggan ?? '-' }}</div>
+                        <div class="text-sm font-semibold text-[#10233F]">{{ $item->reservasi?->pelanggan?->nama_pelanggan ?? '-' }}</div>
                         <div class="text-xs text-slate-500">
                             {{ $item->reservasi?->lapangan?->nama_lapangan }} &middot;
                             {{ \App\Support\Format::tanggalHari($item->reservasi?->tanggal_main) }}
@@ -63,7 +63,7 @@
                     </div>
                 </div>
 
-                <div class="rounded-xl bg-[#F7FAF8] p-3 text-sm">
+                <div class="rounded-xl bg-[#F7FAFD] p-3 text-sm">
                     <div class="flex items-center gap-2">
                         <span class="rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide {{ $item->jenis === 'pembatalan' ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700' }}">
                             {{ $item->jenis === 'pembatalan' ? 'Pembatalan' : 'Perubahan Jadwal' }}
@@ -72,9 +72,9 @@
                     @if ($item->jenis === 'perubahan_jadwal')
                         <div class="mt-2 text-xs text-slate-600">
                             Jadwal baru:
-                            <strong class="text-[#0B241E]">{{ \App\Support\Format::tanggalHari($item->tanggal_baru) }}</strong>
+                            <strong class="text-[#10233F]">{{ \App\Support\Format::tanggalHari($item->tanggal_baru) }}</strong>
                             &middot;
-                            <strong class="text-[#0B241E]">{{ \App\Support\Format::jam($item->jam_mulai_baru) }}–{{ \App\Support\Format::jam($item->jam_selesai_baru) }}</strong>
+                            <strong class="text-[#10233F]">{{ \App\Support\Format::jam($item->jam_mulai_baru) }}–{{ \App\Support\Format::jam($item->jam_selesai_baru) }}</strong>
                         </div>
                     @endif
                     <div class="mt-2 text-slate-700">
@@ -111,7 +111,7 @@
                 @endif
             </div>
         @empty
-            <div class="xl:col-span-2 rounded-2xl border border-dashed border-[#C9D8D1] bg-white p-10 text-center text-sm text-slate-500">
+            <div class="xl:col-span-2 rounded-2xl border border-dashed border-[#C9D6E5] bg-white p-10 text-center text-sm text-slate-500">
                 Tidak ada pengajuan pada filter ini.
             </div>
         @endforelse

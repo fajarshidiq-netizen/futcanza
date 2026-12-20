@@ -1,5 +1,5 @@
 @if (session('sukses'))
-    <div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 flex items-start gap-2.5">
+    <div class="mb-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800 flex items-start gap-2.5">
         <span class="mt-0.5 font-bold">&#10003;</span>
         <div>{{ session('sukses') }}</div>
     </div>

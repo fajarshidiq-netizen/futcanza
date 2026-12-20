@@ -17,11 +17,11 @@
             font-family: 'DejaVu Sans', sans-serif;
             font-size: 10px;
             line-height: 1.45;
-            color: #1F2E2A;
+            color: #1E293B;
         }
 
         .kop {
-            background-color: #0B241E;
+            background-color: #10233F;
             color: #FFFFFF;
             padding: 18px 20px;
             border-radius: 8px;
@@ -31,7 +31,7 @@
             font-size: 9px;
             font-weight: bold;
             letter-spacing: 2px;
-            color: #8FE0C2;
+            color: #93C5FD;
         }
 
         .kop h1 {
@@ -43,7 +43,7 @@
 
         .kop .meta {
             font-size: 9px;
-            color: #C9E4D9;
+            color: #DBEAFE;
         }
 
         .kop .meta span {
@@ -57,10 +57,10 @@
         .seksi h2 {
             margin: 0 0 6px 0;
             padding-bottom: 4px;
-            border-bottom: 2px solid #0E7A5F;
+            border-bottom: 2px solid #2563EB;
             font-size: 13px;
             font-weight: bold;
-            color: #0B241E;
+            color: #10233F;
         }
 
         table {
@@ -71,36 +71,36 @@
 
         th, td {
             padding: 5px 7px;
-            border-bottom: 0.5px solid #DCE7E1;
+            border-bottom: 0.5px solid #DCE5F0;
             text-align: left;
             vertical-align: top;
             word-wrap: break-word;
         }
 
         th {
-            background-color: #0E7A5F;
+            background-color: #2563EB;
             color: #FFFFFF;
             font-size: 9px;
             font-weight: bold;
         }
 
         tbody tr:nth-child(even) td {
-            background-color: #F5F9F7;
+            background-color: #F5F9FD;
         }
 
         td.kosong {
             padding: 12px 7px;
             text-align: center;
-            color: #6B7C76;
+            color: #64748B;
             font-style: italic;
         }
 
         .catatan {
             margin-top: 16px;
             padding-top: 8px;
-            border-top: 0.5px solid #C9D8D1;
+            border-top: 0.5px solid #C9D6E5;
             font-size: 8px;
-            color: #6B7C76;
+            color: #64748B;
         }
     </style>
 </head>

@@ -5,8 +5,8 @@
         // Status Slot Jadwal
         'tersedia' => [
             'label' => 'Tersedia',
-            'kelas' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
-            'titik' => 'bg-emerald-500',
+            'kelas' => 'bg-blue-100 text-blue-800 border-blue-200',
+            'titik' => 'bg-blue-500',
         ],
         'terisi' => [
             'label' => 'Terisi',
@@ -15,13 +15,13 @@
         ],
         'tutup' => [
             'label' => 'Tutup',
-            'kelas' => 'bg-[#EDF1EF] text-slate-600 border-[#D6DFDB]',
+            'kelas' => 'bg-[#EDF2F8] text-slate-600 border-[#D8E1EC]',
             'titik' => 'bg-slate-400',
         ],
         'dipilih' => [
             'label' => 'Dipilih',
-            'kelas' => 'bg-[#0B241E] text-white border-[#0B241E]',
-            'titik' => 'bg-emerald-400',
+            'kelas' => 'bg-[#10233F] text-white border-[#10233F]',
+            'titik' => 'bg-blue-400',
         ],
 
         // Status Reservasi
@@ -37,8 +37,8 @@
         ],
         'dikonfirmasi' => [
             'label' => 'Dikonfirmasi',
-            'kelas' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-            'titik' => 'bg-emerald-500',
+            'kelas' => 'bg-blue-100 text-blue-800 border-blue-300',
+            'titik' => 'bg-blue-500',
         ],
         'selesai' => [
             'label' => 'Selesai',
@@ -64,8 +64,8 @@
         ],
         'disetujui' => [
             'label' => 'Disetujui',
-            'kelas' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-            'titik' => 'bg-emerald-500',
+            'kelas' => 'bg-blue-100 text-blue-800 border-blue-300',
+            'titik' => 'bg-blue-500',
         ],
         'ditolak' => [
             'label' => 'Ditolak',
@@ -76,8 +76,8 @@
         // Status Lapangan
         'aktif' => [
             'label' => 'Aktif',
-            'kelas' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
-            'titik' => 'bg-emerald-500',
+            'kelas' => 'bg-blue-100 text-blue-800 border-blue-200',
+            'titik' => 'bg-blue-500',
         ],
         'nonaktif' => [
             'label' => 'Nonaktif',

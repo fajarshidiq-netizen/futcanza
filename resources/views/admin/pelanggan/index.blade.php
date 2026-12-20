@@ -9,14 +9,14 @@
         <p class="text-sm text-slate-600">Kelola data pelanggan, pantau riwayat sewa, dan tandai pelanggan yang sering tidak hadir. Ambang saat ini: <strong>{{ $ambang }} kali</strong>.</p>
     </div>
 
-    <form method="GET" action="{{ route('admin.pelanggan.index') }}" class="rounded-2xl border border-[#DCE7E1] bg-white p-4 flex flex-wrap gap-3 items-end">
+    <form method="GET" action="{{ route('admin.pelanggan.index') }}" class="rounded-2xl border border-[#DCE5F0] bg-white p-4 flex flex-wrap gap-3 items-end">
         <div class="min-w-[220px] flex-1">
             <label for="cari" class="block text-xs font-semibold text-slate-500">Nama / Telepon / Email</label>
-            <input id="cari" name="cari" type="text" value="{{ $cari }}" placeholder="Cari pelanggan..." class="mt-1 w-full rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+            <input id="cari" name="cari" type="text" value="{{ $cari }}" placeholder="Cari pelanggan..." class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
         </div>
         <div>
             <label for="sering_tidak_hadir" class="block text-xs font-semibold text-slate-500">Penanda</label>
-            <select id="sering_tidak_hadir" name="sering_tidak_hadir" class="mt-1 rounded-lg border border-[#C9D8D1] px-3 py-2 text-sm">
+            <select id="sering_tidak_hadir" name="sering_tidak_hadir" class="mt-1 rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                 <option value="" @selected($sering === '')>Semua</option>
                 <option value="1" @selected($sering === '1')>Sering tidak hadir</option>
                 <option value="0" @selected($sering === '0')>Tidak ditandai</option>
@@ -26,10 +26,10 @@
         <x-btn-secondary href="{{ route('admin.pelanggan.index') }}">Reset</x-btn-secondary>
     </form>
 
-    <div class="overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white">
+    <div class="overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-[#DCE7E1] bg-[#F7FAF8] text-xs uppercase text-slate-500">
+                <thead class="border-b border-[#DCE5F0] bg-[#F7FAFD] text-xs uppercase text-slate-500">
                     <tr>
                         <th class="px-4 py-3">Pelanggan</th>
                         <th class="px-4 py-3">Akun</th>
@@ -39,11 +39,11 @@
                         <th class="px-4 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#E9F0EC]">
+                <tbody class="divide-y divide-[#E9F0F8]">
                     @forelse ($daftarPelanggan as $pelanggan)
-                        <tr class="hover:bg-[#F7FAF8]/70">
+                        <tr class="hover:bg-[#F7FAFD]/70">
                             <td class="px-4 py-3">
-                                <div class="font-semibold text-[#0B241E]">{{ $pelanggan->nama_pelanggan }}</div>
+                                <div class="font-semibold text-[#10233F]">{{ $pelanggan->nama_pelanggan }}</div>
                                 <div class="text-xs text-slate-500">{{ $pelanggan->nomor_telepon }}</div>
                                 @if ($pelanggan->catatan)
                                     <div class="mt-0.5 text-[11px] text-slate-400 line-clamp-1">{{ $pelanggan->catatan }}</div>
@@ -54,7 +54,7 @@
                                     <div class="text-xs font-medium text-slate-700">Terdaftar</div>
                                     <div class="text-[11px] text-slate-500">{{ $pelanggan->pengguna->email }}</div>
                                 @else
-                                    <span class="rounded-full bg-[#EDF1EF] px-2 py-0.5 text-[11px] font-semibold text-slate-600">Walk-in / Telepon</span>
+                                    <span class="rounded-full bg-[#EDF2F8] px-2 py-0.5 text-[11px] font-semibold text-slate-600">Walk-in / Telepon</span>
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-center font-semibold text-slate-800">{{ $pelanggan->reservasi_count }}</td>
@@ -67,13 +67,13 @@
                                         <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span> Sering Tidak Hadir
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE7E1] bg-[#EDF1EF] px-2.5 py-0.5 text-xs font-semibold text-slate-600">Normal</span>
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F0] bg-[#EDF2F8] px-2.5 py-0.5 text-xs font-semibold text-slate-600">Normal</span>
                                 @endif
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
-                                    <a href="{{ route('admin.pelanggan.show', $pelanggan) }}" class="rounded-lg border border-[#C9D8D1] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAF8]">Riwayat</a>
-                                    <a href="{{ route('admin.pelanggan.edit', $pelanggan) }}" class="rounded-lg border border-[#C9D8D1] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAF8]">Ubah</a>
+                                    <a href="{{ route('admin.pelanggan.show', $pelanggan) }}" class="rounded-lg border border-[#C9D6E5] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAFD]">Riwayat</a>
+                                    <a href="{{ route('admin.pelanggan.edit', $pelanggan) }}" class="rounded-lg border border-[#C9D6E5] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAFD]">Ubah</a>
                                     <form method="POST" action="{{ route('admin.pelanggan.terapkan-ambang', $pelanggan) }}" data-confirm="Terapkan ambang {{ $ambang }} kali tidak hadir pada pelanggan ini?">
                                         @csrf
                                         @method('PATCH')

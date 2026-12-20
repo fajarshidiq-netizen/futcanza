@@ -50,12 +50,12 @@
 
 <div class="mx-auto max-w-4xl px-4 sm:px-6 py-8">
     <div class="mb-5">
-        <a href="{{ route('pelanggan.reservasi.show', $reservasi) }}" class="text-sm font-medium text-emerald-700 hover:underline">&larr; Kembali ke Detail Reservasi</a>
+        <a href="{{ route('pelanggan.reservasi.show', $reservasi) }}" class="text-sm font-medium text-blue-700 hover:underline">&larr; Kembali ke Detail Reservasi</a>
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE7E1] bg-white px-5 py-3">
-            <div class="font-display text-xl font-bold leading-none text-[#0B241E]">Pembayaran QRIS</div>
+    <div class="overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE5F0] bg-white px-5 py-3">
+            <div class="font-display text-xl font-bold leading-none text-[#10233F]">Pembayaran QRIS</div>
             @if ($simulasi)
                 <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
                     <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
@@ -68,33 +68,33 @@
 
         <div class="grid md:grid-cols-5">
             <!-- Tiket: detail pertandingan -->
-            <div class="md:col-span-3 bg-[#0B241E] px-6 py-7 sm:px-8 text-white">
-                <div class="text-sm font-medium text-emerald-200">Total yang dibayar</div>
+            <div class="md:col-span-3 bg-[#10233F] px-6 py-7 sm:px-8 text-white">
+                <div class="text-sm font-medium text-blue-200">Total yang dibayar</div>
                 <div class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight">
                     {{ \App\Support\Format::rupiah($pembayaran->jumlah) }}
                 </div>
-                <div class="mt-1 text-xs text-emerald-300">
+                <div class="mt-1 text-xs text-blue-300">
                     Pembayaran {{ $labelJenis }} &middot; QRIS
                 </div>
 
-                <dl class="mt-6 space-y-3 border-t border-emerald-800/80 pt-5 text-sm">
+                <dl class="mt-6 space-y-3 border-t border-blue-800/80 pt-5 text-sm">
                     <div class="flex items-start justify-between gap-4">
-                        <dt class="text-emerald-300">Kode reservasi</dt>
+                        <dt class="text-blue-300">Kode reservasi</dt>
                         <dd class="font-mono font-bold text-white">{{ $reservasi->kode_reservasi }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4">
-                        <dt class="text-emerald-300">Lapangan</dt>
+                        <dt class="text-blue-300">Lapangan</dt>
                         <dd class="text-right font-semibold text-white">{{ $reservasi->lapangan->nama_lapangan }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4">
-                        <dt class="text-emerald-300">Jadwal main</dt>
+                        <dt class="text-blue-300">Jadwal main</dt>
                         <dd class="text-right font-semibold text-white">
                             {{ \App\Support\Format::tanggalHari($reservasi->tanggal_main) }}<br>
                             {{ \App\Support\Format::jam($reservasi->jam_mulai) }} – {{ \App\Support\Format::jam($reservasi->jam_selesai) }} WIB
                         </dd>
                     </div>
                     <div class="flex items-start justify-between gap-4">
-                        <dt class="text-emerald-300">Sisa tagihan</dt>
+                        <dt class="text-blue-300">Sisa tagihan</dt>
                         <dd class="text-right font-semibold text-white">
                             {{ \App\Support\Format::rupiah($reservasi->sisaTagihan()) }}
                         </dd>
@@ -103,11 +103,11 @@
             </div>
 
             <!-- Stub: kode QR -->
-            <div class="md:col-span-2 border-t-2 border-dashed border-[#C9D8D1] md:border-l-2 md:border-t-0 md:border-[#DCE7E1] bg-white px-6 py-7 flex flex-col items-center text-center">
-                <div class="rounded-xl border border-[#DCE7E1] bg-white p-3">
+            <div class="md:col-span-2 border-t-2 border-dashed border-[#C9D6E5] md:border-l-2 md:border-t-0 md:border-[#DCE5F0] bg-white px-6 py-7 flex flex-col items-center text-center">
+                <div class="rounded-xl border border-[#DCE5F0] bg-white p-3">
                     <svg viewBox="0 0 25 25" class="h-44 w-44 sm:h-48 sm:w-48" role="img" aria-label="Kode QR pembayaran {{ $reservasi->kode_reservasi }}" shape-rendering="crispEdges">
                         <rect width="25" height="25" fill="#ffffff"/>
-                        <path d="{{ $d }}" fill="#0B241E"/>
+                        <path d="{{ $d }}" fill="#10233F"/>
                     </svg>
                 </div>
 
@@ -126,7 +126,7 @@
                     </p>
                 @else
                     @if ($pembayaran->midtrans_redirect_url)
-                        <a href="{{ $pembayaran->midtrans_redirect_url }}" class="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#0B241E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#123A30]">
+                        <a href="{{ $pembayaran->midtrans_redirect_url }}" class="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#10233F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1B3558]">
                             Buka Halaman Pembayaran Midtrans
                         </a>
                     @endif
@@ -135,7 +135,7 @@
         </div>
     </div>
 
-    <div class="mt-5 rounded-xl border border-[#DCE7E1] bg-white p-4 text-xs text-slate-600 space-y-1.5">
+    <div class="mt-5 rounded-xl border border-[#DCE5F0] bg-white p-4 text-xs text-slate-600 space-y-1.5">
         <p><strong class="text-slate-800">Pembayaran otomatis.</strong> Setelah QRIS berhasil dibayar, notifikasi Midtrans mengubah status reservasi menjadi Dikonfirmasi tanpa perlu verifikasi manual admin.</p>
         @if ($pembayaran->jenis === 'dp')
             <p>Sisa tagihan sebesar <strong class="text-slate-800">{{ \App\Support\Format::rupiah($reservasi->sisaTagihan()) }}</strong> dilunasi tunai di lokasi saat bermain.</p>

@@ -121,9 +121,6 @@
                             Simulasikan Pembayaran Berhasil
                         </x-btn-primary>
                     </form>
-                    <p class="mt-3 text-xs text-slate-500">
-                        Mode simulasi dipakai karena kredensial Midtrans belum diisi. Kode QR di atas hanya contoh; tombol simulasi menandai pembayaran berhasil dan langsung mengonfirmasi reservasi.
-                    </p>
                 @else
                     @if ($pembayaran->midtrans_redirect_url)
                         <a href="{{ $pembayaran->midtrans_redirect_url }}" class="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#10233F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1B3558]">

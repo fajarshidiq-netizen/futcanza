@@ -59,7 +59,7 @@
                         value="{{ old('nama') }}"
                         required
                         autofocus
-                        placeholder="Contoh: Budi Santoso"
+                        placeholder="Masukkan nama lengkap"
                         class="{{ $kelasInput }}"
                     >
                     @error('nama')

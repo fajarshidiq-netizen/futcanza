@@ -42,7 +42,7 @@
             <div x-show="tipe === 'baru'" class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <label for="nama_pelanggan" class="block text-sm font-medium text-slate-700">Nama Pelanggan</label>
-                    <input id="nama_pelanggan" name="nama_pelanggan" type="text" value="{{ old('nama_pelanggan') }}" placeholder="Contoh: Deni Kurniawan" class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3.5 py-2.5 text-sm">
+                    <input id="nama_pelanggan" name="nama_pelanggan" type="text" value="{{ old('nama_pelanggan') }}" placeholder="Masukkan nama pelanggan" class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] px-3.5 py-2.5 text-sm">
                 </div>
                 <div>
                     <label for="nomor_telepon" class="block text-sm font-medium text-slate-700">Nomor Telepon / WA</label>

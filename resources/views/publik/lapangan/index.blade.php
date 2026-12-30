@@ -35,7 +35,7 @@
                     name="nama"
                     type="text"
                     value="{{ $nama }}"
-                    placeholder="Contoh: Sintetis, Vinyl"
+                    placeholder="Masukkan nama lapangan"
                     class="mt-1.5 w-full rounded-lg border border-[#C9D6E5] bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
                 >
             </div>

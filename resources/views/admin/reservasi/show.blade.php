@@ -269,7 +269,7 @@
                         </div>
                         <div>
                             <label for="catatan_pembayaran" class="block text-xs font-semibold text-slate-500">Catatan (opsional)</label>
-                            <input id="catatan_pembayaran" name="catatan" type="text" value="{{ old('catatan') }}" placeholder="Contoh: dibayar tunai di kasir" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
+                            <input id="catatan_pembayaran" name="catatan" type="text" value="{{ old('catatan') }}" placeholder="Masukkan catatan pembayaran" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                         </div>
                         <x-btn-primary class="w-full" loadingText="Menyimpan...">Catat Pembayaran Tunai</x-btn-primary>
                     </form>
@@ -360,7 +360,7 @@
                         </div>
                         <div>
                             <label for="ubah_alasan" class="block text-xs font-semibold text-slate-500">Alasan Perubahan Jadwal</label>
-                            <input id="ubah_alasan" name="alasan" type="text" required placeholder="Contoh: Permintaan pelanggan via WA" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
+                            <input id="ubah_alasan" name="alasan" type="text" required placeholder="Masukkan alasan perubahan jadwal" class="mt-1 w-full rounded-lg border border-[#C9D6E5] px-3 py-2 text-sm">
                         </div>
                         <x-btn-primary class="w-full" loadingText="Memeriksa bentrok & menyimpan...">
                             Simpan Jadwal Baru

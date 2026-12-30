@@ -39,6 +39,9 @@
                     <a href="{{ route('admin.reservasi.index') }}" class="inline-flex items-center justify-center rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">
                         Kelola reservasi
                     </a>
+                    <a href="{{ route('admin.lapangan.create') }}" class="inline-flex items-center justify-center rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">
+                        + Tambah lapangan
+                    </a>
                 </div>
             </div>
 
@@ -88,6 +91,88 @@
                     <div class="mt-3 text-[11px] font-semibold text-blue-700 opacity-0 transition group-hover:opacity-100">Lihat daftar</div>
                 </a>
             @endforeach
+        </div>
+    </section>
+
+    <section class="rounded-3xl border border-[#DCE5F0] bg-white p-5 sm:p-6">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h2 class="font-display text-2xl font-bold text-[#10233F]">Kelola data lapangan (CRUD)</h2>
+                <p class="text-xs text-slate-500">
+                    Tambah, lihat, ubah, dan nonaktifkan lapangan langsung dari dashboard. Hapus permanen diganti nonaktifkan agar riwayat reservasi tetap utuh.
+                </p>
+            </div>
+            <a href="{{ route('admin.lapangan.create') }}" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#10233F] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1B3558]">
+                + Tambah lapangan
+            </a>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-[#DCE5F0]">
+            <table class="w-full min-w-[720px] text-left text-sm">
+                <thead class="border-b border-[#DCE5F0] bg-[#F7FAFD] text-xs uppercase text-slate-500">
+                    <tr>
+                        <th class="px-4 py-3">Lapangan</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3">Operasional</th>
+                        <th class="px-4 py-3">Tarif</th>
+                        <th class="px-4 py-3 text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E9F0F8]">
+                    @forelse ($daftarLapangan as $lapangan)
+                        <tr class="hover:bg-[#F7FAFD]/70">
+                            <td class="px-4 py-3.5">
+                                <div class="font-bold text-[#10233F]">{{ $lapangan->nama_lapangan }}</div>
+                                <div class="mt-0.5 line-clamp-1 max-w-xs text-xs text-slate-500">{{ $lapangan->deskripsi }}</div>
+                            </td>
+                            <td class="px-4 py-3.5">
+                                <x-status-badge :status="$lapangan->status" />
+                            </td>
+                            <td class="px-4 py-3.5 text-xs text-slate-600">{{ $lapangan->jam_operasional_count }} hari / minggu</td>
+                            <td class="px-4 py-3.5 text-xs text-slate-600">{{ $lapangan->tarif_count }} tarif</td>
+                            <td class="px-4 py-3.5">
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <a href="{{ route('admin.tarif.index', $lapangan) }}" class="rounded-lg border border-[#C9D6E5] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAFD]">
+                                        Tarif
+                                    </a>
+                                    <a href="{{ route('admin.jam-operasional.edit', $lapangan) }}" class="rounded-lg border border-[#C9D6E5] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAFD]">
+                                        Jam
+                                    </a>
+                                    <a href="{{ route('admin.lapangan.edit', $lapangan) }}" class="rounded-lg border border-[#C9D6E5] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F7FAFD]">
+                                        Ubah
+                                    </a>
+                                    <form
+                                        method="POST"
+                                        action="{{ route('admin.lapangan.toggle-status', $lapangan) }}"
+                                        @if ($lapangan->status === 'aktif')
+                                            data-confirm="Nonaktifkan {{ $lapangan->nama_lapangan }}? Pelanggan tidak bisa memesan lapangan ini sampai diaktifkan kembali."
+                                        @endif
+                                    >
+                                        @csrf
+                                        @method('PATCH')
+                                        @if ($lapangan->status === 'aktif')
+                                            <button type="submit" class="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100">
+                                                Nonaktifkan
+                                            </button>
+                                        @else
+                                            <button type="submit" class="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
+                                                Aktifkan
+                                            </button>
+                                        @endif
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-4 py-8 text-center text-sm text-slate-500">
+                                Belum ada data lapangan.
+                                <a href="{{ route('admin.lapangan.create') }}" class="font-semibold text-blue-700 hover:underline">Tambah lapangan pertama</a>.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </section>
 

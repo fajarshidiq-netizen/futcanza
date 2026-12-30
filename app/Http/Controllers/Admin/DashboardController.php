@@ -50,11 +50,16 @@ class DashboardController extends Controller
             ->limit(8)
             ->get();
 
+        $daftarLapangan = Lapangan::withCount(['jamOperasional', 'tarif'])
+            ->orderBy('nama_lapangan')
+            ->get();
+
         return view('admin.dashboard', compact(
             'ringkasan',
             'jumlahPerStatus',
             'reservasiHariIni',
-            'riwayatTerbaru'
+            'riwayatTerbaru',
+            'daftarLapangan'
         ));
     }
 }

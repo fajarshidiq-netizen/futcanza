@@ -21,6 +21,14 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
+        // DemoSeeder hanya untuk lingkungan pengembangan/pengujian. Data reservasi
+        // produksi harus berasal dari pelanggan (atau dibuat manual oleh admin).
+        if (! app()->environment(['local', 'testing'])) {
+            $this->command?->warn('DemoSeeder dinonaktifkan di luar lingkungan lokal/testing. Tidak ada reservasi demo yang dibuat.');
+
+            return;
+        }
+
         if (Reservasi::where('kode_reservasi', 'like', 'DEMO-%')->exists()) {
             $this->command?->info('Data demo sudah ada. Hapus reservasi berawalan DEMO- bila ingin membuat ulang.');
 

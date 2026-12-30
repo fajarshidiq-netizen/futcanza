@@ -112,7 +112,15 @@ Semua akun memakai kata sandi `password`.
 php artisan db:seed --class=DemoSeeder
 ```
 
-Reservasi demo memakai awalan kode `DEMO-`. Seeder ini aman dijalankan berulang: bila data demo sudah ada, seeder berhenti tanpa membuat duplikat.
+Reservasi demo memakai awalan kode `DEMO-`. Seeder ini aman dijalankan berulang: bila data demo sudah ada, seeder berhenti tanpa membuat duplikat. `DemoSeeder` dinonaktifkan di luar lingkungan `local`/`testing` agar data reservasi produksi hanya berasal dari pelanggan atau input manual admin.
+
+Untuk membersihkan reservasi demo yang terlanjur ada di database:
+
+```bash
+php artisan reservasi:bersihkan-demo
+```
+
+Tambahkan `--force` untuk melewati konfirmasi.
 
 ## Dokumentasi
 

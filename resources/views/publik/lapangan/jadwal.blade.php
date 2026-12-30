@@ -64,21 +64,23 @@
         </div>
     @else
         <div
-            x-data="pemilihSlot(@js($slots))"
+            x-data="pemilihSlot(@js($slots), @js($serverNowMs))"
             class="mt-4 grid items-start gap-6 lg:grid-cols-12"
         >
             <section class="rounded-2xl border border-[#DCE5F0] bg-white p-5 sm:p-6 lg:col-span-8">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <h2 class="font-display text-2xl font-bold text-[#10233F]">Pilih jam bermain</h2>
-                    <p class="text-xs text-slate-500">Klik slot hijau sebagai jam mulai.</p>
+                    <p class="text-xs text-slate-500">
+                        Waktu sekarang (WIB): <span class="font-semibold tabular-nums text-[#10233F]" x-text="jamSekarang"></span>
+                    </p>
                 </div>
-                <p class="mt-1 text-xs text-slate-500">Lama sewa dihitung dari jam berurutan yang masih tersedia.</p>
+                <p class="mt-1 text-xs text-slate-500">Klik slot biru sebagai jam mulai. Slot yang jam mulainya sudah lewat otomatis ditutup secara real-time.</p>
 
                 <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
                     <template x-for="(slot, idx) in slots" :key="slot.jam_mulai">
                         <button
                             type="button"
-                            :disabled="!slot.bisa_dipilih"
+                            :disabled="!slotBisa(slot)"
                             @click="pilihSlot(idx)"
                             :class="kelasKartu(idx, slot)"
                             class="flex flex-col items-start rounded-xl border p-3 text-left transition focus:outline-none"
@@ -95,7 +97,7 @@
                                 ></span>
                                 <span class="text-[10px] uppercase tracking-wide opacity-75" x-show="slot.kategori_jam" x-text="slot.kategori_jam"></span>
                             </div>
-                            <p class="mt-1 w-full truncate text-[10px] opacity-80" x-show="slot.keterangan" x-text="slot.keterangan"></p>
+                            <p class="mt-1 w-full truncate text-[10px] opacity-80" x-show="keteranganSlot(slot)" x-text="keteranganSlot(slot)"></p>
                         </button>
                     </template>
                 </div>
@@ -170,17 +172,72 @@
 
 @push('scripts')
 <script>
-function pemilihSlot(slotsAwal) {
+function pemilihSlot(slotsAwal, serverNowMs) {
     return {
         slots: slotsAwal,
         indeksMulai: null,
         lamaSewa: 1,
+        _serverMs: Number(serverNowMs) || Date.now(),
+        _klienMs: Date.now(),
+        _detak: null,
+        sekarangMs: Number(serverNowMs) || Date.now(),
+
+        init() {
+            // Sinkronkan jam tampilan dengan jam server, lalu perbarui tiap detik.
+            this._detak = setInterval(() => this.perbaruiWaktu(), 1000);
+        },
+
+        destroy() {
+            if (this._detak) clearInterval(this._detak);
+        },
+
+        perbaruiWaktu() {
+            this.sekarangMs = this._serverMs + (Date.now() - this._klienMs);
+
+            if (this.indeksMulai !== null) {
+                if (!this.slots[this.indeksMulai] || !this.slotBisa(this.slots[this.indeksMulai])) {
+                    this.indeksMulai = null;
+                    this.lamaSewa = 1;
+                } else if (this.lamaSewa > this.maksimalBerurutan) {
+                    this.lamaSewa = 1;
+                }
+            }
+        },
+
+        get jamSekarang() {
+            return new Date(this.sekarangMs).toLocaleTimeString('id-ID', {
+                timeZone: 'Asia/Jakarta',
+                hour12: false,
+            });
+        },
+
+        slotBisa(slot) {
+            if (!slot || !slot.bisa_dipilih) return false;
+            const mulai = Number(slot.mulai_ms || 0);
+            return mulai === 0 || mulai > this.sekarangMs;
+        },
+
+        slotLewat(slot) {
+            const mulai = Number(slot.mulai_ms || 0);
+            return mulai > 0 && mulai <= this.sekarangMs;
+        },
+
+        statusEfektif(idx, slot) {
+            if (this.adalahDipilih(idx)) return 'dipilih';
+            if (slot.status === 'tersedia' && this.slotLewat(slot)) return 'tutup';
+            return slot.status;
+        },
+
+        keteranganSlot(slot) {
+            if (slot.status === 'tersedia' && this.slotLewat(slot)) return 'Waktu sudah lewat';
+            return slot.keterangan || '';
+        },
 
         get maksimalBerurutan() {
             if (this.indeksMulai === null) return 0;
             let count = 0;
             for (let i = this.indeksMulai; i < this.slots.length; i++) {
-                if (this.slots[i].bisa_dipilih) {
+                if (this.slotBisa(this.slots[i])) {
                     count++;
                 } else {
                     break;
@@ -211,7 +268,7 @@ function pemilihSlot(slotsAwal) {
         },
 
         pilihSlot(idx) {
-            if (!this.slots[idx].bisa_dipilih) return;
+            if (!this.slotBisa(this.slots[idx])) return;
             this.indeksMulai = idx;
             if (this.lamaSewa > this.maksimalBerurutan || this.lamaSewa < 1) {
                 this.lamaSewa = 1;
@@ -227,10 +284,11 @@ function pemilihSlot(slotsAwal) {
             if (this.adalahDipilih(idx)) {
                 return 'border-[#10233F] bg-[#10233F] text-white ring-2 ring-blue-300';
             }
-            if (slot.status === 'tersedia') {
+            const status = this.statusEfektif(idx, slot);
+            if (status === 'tersedia') {
                 return 'border-[#CFE0F5] bg-[#EFF6FE] text-[#10233F] hover:border-blue-400 hover:bg-blue-100 cursor-pointer';
             }
-            if (slot.status === 'terisi') {
+            if (status === 'terisi') {
                 return 'border-rose-200 bg-rose-50 text-rose-900 cursor-not-allowed opacity-90';
             }
             return 'border-[#D8E1EC] bg-[#EDF2F8] text-slate-500 cursor-not-allowed';
@@ -238,15 +296,17 @@ function pemilihSlot(slotsAwal) {
 
         kelasBadge(idx, slot) {
             if (this.adalahDipilih(idx)) return 'bg-blue-400 text-[#0A1628]';
-            if (slot.status === 'tersedia') return 'bg-blue-200 text-blue-900';
-            if (slot.status === 'terisi') return 'bg-rose-200 text-rose-900';
+            const status = this.statusEfektif(idx, slot);
+            if (status === 'tersedia') return 'bg-blue-200 text-blue-900';
+            if (status === 'terisi') return 'bg-rose-200 text-rose-900';
             return 'bg-slate-300 text-slate-700';
         },
 
         labelStatus(idx, slot) {
             if (this.adalahDipilih(idx)) return 'Dipilih';
-            if (slot.status === 'tersedia') return 'Tersedia';
-            if (slot.status === 'terisi') return 'Terisi';
+            const status = this.statusEfektif(idx, slot);
+            if (status === 'tersedia') return 'Tersedia';
+            if (status === 'terisi') return 'Terisi';
             return 'Tutup';
         },
 

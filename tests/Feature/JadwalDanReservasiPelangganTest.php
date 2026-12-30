@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Models\Lapangan;
 use App\Models\Pengguna;
 use App\Models\Reservasi;
+use App\Services\JadwalService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class JadwalDanReservasiPelangganTest extends TestCase
@@ -16,6 +18,12 @@ class JadwalDanReservasiPelangganTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+    }
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
     }
 
     public function test_halaman_publik_dapat_diakses_tanpa_login_dan_filter_bekerja(): void
@@ -133,6 +141,64 @@ class JadwalDanReservasiPelangganTest extends TestCase
 
         $responseKedua->assertSessionHas('galat');
         $this->assertSame(1, Reservasi::count());
+    }
+
+    public function test_slot_hari_ini_yang_sudah_lewat_tidak_bisa_dipilih_dan_ditolak_server(): void
+    {
+        // Bekukan waktu di jam 12:00 WIB.
+        Carbon::setTestNow(Carbon::parse('2026-01-15 12:00:00', 'Asia/Jakarta'));
+
+        $lapangan = Lapangan::where('nama_lapangan', 'Lapangan A - Sintetis')->firstOrFail();
+        $budi = Pengguna::where('email', 'budi@futcanza.test')->firstOrFail();
+        $hariIni = '2026-01-15';
+        $besok = '2026-01-16';
+
+        $jadwalHariIni = app(JadwalService::class)->generateSlotHarian($lapangan, $hariIni);
+        $slot11 = collect($jadwalHariIni['slots'])->firstWhere('jam_mulai', '11:00');
+        $slot13 = collect($jadwalHariIni['slots'])->firstWhere('jam_mulai', '13:00');
+
+        $this->assertNotNull($slot11);
+        $this->assertSame('tutup', $slot11['status']);
+        $this->assertFalse($slot11['bisa_dipilih']);
+
+        $this->assertNotNull($slot13);
+        $this->assertSame('tersedia', $slot13['status']);
+        $this->assertTrue($slot13['bisa_dipilih']);
+
+        // Jam 11:00 hari ini harus ditolak walau dikirim langsung lewat POST.
+        $this->actingAs($budi)->post('/pelanggan/reservasi', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $hariIni,
+            'jam_mulai' => '11:00',
+            'lama_sewa' => 1,
+        ])->assertSessionHas('galat');
+
+        $this->assertSame(0, Reservasi::count());
+
+        // Tamu yang mencoba menyiapkan pemesanan jam yang sudah lewat juga ditolak.
+        $this->post('/lapangan/siapkan-pemesanan', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $hariIni,
+            'jam_mulai' => '11:00',
+            'lama_sewa' => 1,
+        ])->assertSessionHas('galat');
+        $this->assertNull(session('reservasi_tertunda'));
+
+        // Jam yang belum lewat hari ini tetap bisa dipesan.
+        $this->actingAs($budi)->post('/pelanggan/reservasi', [
+            'id_lapangan' => $lapangan->id_lapangan,
+            'tanggal_main' => $hariIni,
+            'jam_mulai' => '13:00',
+            'lama_sewa' => 1,
+        ])->assertRedirect();
+
+        $this->assertSame(1, Reservasi::count());
+
+        // Besok semua jam operasional tetap tersedia, termasuk jam 11:00.
+        $jadwalBesok = app(JadwalService::class)->generateSlotHarian($lapangan, $besok);
+        $slot11Besok = collect($jadwalBesok['slots'])->firstWhere('jam_mulai', '11:00');
+        $this->assertNotNull($slot11Besok);
+        $this->assertTrue($slot11Besok['bisa_dipilih']);
     }
 
     public function test_pelanggan_a_tidak_bisa_membuka_reservasi_pelanggan_b(): void

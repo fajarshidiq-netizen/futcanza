@@ -58,8 +58,6 @@ class JadwalService
         $buka = Carbon::createFromFormat('H:i', substr($operasional->jam_buka, 0, 5));
         $tutup = Carbon::createFromFormat('H:i', substr($operasional->jam_tutup, 0, 5));
         $sekarang = now();
-        $hariIni = $tanggalCarbon->isSameDay($sekarang);
-        $masaLalu = $tanggalCarbon->lt($sekarang->copy()->startOfDay());
 
         $slots = [];
         $cursor = $buka->copy();
@@ -69,6 +67,7 @@ class JadwalService
             $slotAkhir = $cursor->copy()->addHour();
             $awalStr = $slotAwal->format('H:i:s');
             $akhirStr = $slotAkhir->format('H:i:s');
+            $mulaiPenuh = $tanggalCarbon->copy()->setTimeFromTimeString($awalStr);
 
             $tarifCocok = $tarifList->first(
                 fn (Tarif $t) => $t->jam_mulai <= $awalStr && $t->jam_selesai >= $akhirStr
@@ -78,7 +77,8 @@ class JadwalService
                 fn (Reservasi $r) => $r->jam_mulai < $akhirStr && $r->jam_selesai > $awalStr
             );
 
-            $sudahLewat = $masaLalu || ($hariIni && $slotAwal->format('H:i:s') <= $sekarang->format('H:i:s'));
+            // Slot yang jam mulainya sudah lewat (masa lalu atau hari ini) tidak bisa dipesan.
+            $sudahLewat = $mulaiPenuh->lte($sekarang);
 
             if ($reservasiCocok) {
                 $status = 'terisi';
@@ -104,6 +104,7 @@ class JadwalService
                 'label_jam' => $slotAwal->format('H:i') . ' – ' . $slotAkhir->format('H:i'),
                 'status' => $status,
                 'bisa_dipilih' => $bisaDipilih,
+                'mulai_ms' => $mulaiPenuh->getTimestampMs(),
                 'kategori_jam' => $tarifCocok?->kategori_jam,
                 'tarif_per_jam' => $tarifCocok ? (float) $tarifCocok->tarif_per_jam : null,
                 'keterangan' => $keterangan,

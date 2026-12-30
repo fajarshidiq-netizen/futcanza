@@ -76,6 +76,7 @@ class JadwalController extends Controller
             'tanggal' => $tanggal,
             'operasional' => $jadwal['operasional'],
             'slots' => $jadwal['slots'],
+            'serverNowMs' => now()->getTimestampMs(),
         ]);
     }
 
@@ -91,6 +92,11 @@ class JadwalController extends Controller
             'jam_mulai' => ['required', 'date_format:H:i'],
             'lama_sewa' => ['required', 'integer', 'min:1', 'max:15'],
         ]);
+
+        $waktuMulai = Carbon::parse($data['tanggal_main'] . ' ' . $data['jam_mulai']);
+        if ($waktuMulai->lte(now())) {
+            return back()->withInput()->with('galat', 'Jam mulai yang dipilih sudah terlewat. Silakan pilih jam lain.');
+        }
 
         $request->session()->put('reservasi_tertunda', $data);
 
